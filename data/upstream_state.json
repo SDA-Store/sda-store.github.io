@@ -8,10 +8,10 @@
     "reddit": "2026.48.1",
     "discord": "352.17",
     "duolingo": "6.107.4",
-    "tiktok": "48.0.4",
-    "instagram": "458.0.0.0.157",
+    "tiktok": "48.1.3",
+    "instagram": "458.0.0.9.163",
     "twitter": "12.48.1-prod.01"
   },
-  "morphe_app_patches": "v2.4.0",
-  "morphe_hx_patches": "v1.96.0"
+  "morphe_app_patches": "v2.5.0",
+  "morphe_hx_patches": "v1.97.0"
 }
