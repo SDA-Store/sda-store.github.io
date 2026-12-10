@@ -8,11 +8,16 @@
 
     // State
     let appsData = [];
+    let statsData = null;
     let currentCategory = 'all';
     let currentArch = 'all';
     let currentSort = 'name';
     let searchQuery = '';
     let activeModalApp = null;
+
+    const STATS_REPO = 'SDA-Store/sda-store.github.io';
+    const STATS_CACHE_KEY = 'sda_store_live_stats_v1';
+    const STATS_CACHE_TTL_MS = 15 * 60 * 1000;
 
     // DOM Elements
     const DOM = {
@@ -29,12 +34,25 @@
         toast: document.getElementById('toast'),
         toastMsg: document.getElementById('toastMsg'),
 
+        // Store Telemetry HUD
+        statTotalDownloads: document.getElementById('statTotalDownloads'),
+        statReleaseAssets: document.getElementById('statReleaseAssets'),
+        statTotalApps: document.getElementById('statTotalApps'),
+        statTotalPatches: document.getElementById('statTotalPatches'),
+        statTotalReleases: document.getElementById('statTotalReleases'),
+        statLatestBuild: document.getElementById('statLatestBuild'),
+        statsTopBuilds: document.getElementById('statsTopBuilds'),
+        statsSourceText: document.getElementById('statsSourceText'),
+        statScopeNote: document.getElementById('statScopeNote'),
+        statUpdatedAt: document.getElementById('statUpdatedAt'),
+
         // Patch Modal
         patchModal: document.getElementById('patchModal'),
         modalAppIcon: document.getElementById('modalAppIcon'),
         modalAppName: document.getElementById('modalAppName'),
         modalAppVersion: document.getElementById('modalAppVersion'),
         modalAppArch: document.getElementById('modalAppArch'),
+        modalAppDownloads: document.getElementById('modalAppDownloads'),
         modalPatchCount: document.getElementById('modalPatchCount'),
         modalPatchesList: document.getElementById('modalPatchesList'),
         patchSearchInput: document.getElementById('patchSearchInput'),
@@ -79,8 +97,13 @@
     async function init() {
         setupTheme();
         setupEventListeners();
-        await loadAppsData();
+        await Promise.all([loadAppsData(), loadStatsData()]);
+        renderStatsHUD();
+        if (appsData.length > 0) {
+            renderApps();
+        }
         handleUrlParams();
+        refreshLiveGitHubStats();
     }
 
     /**
@@ -164,12 +187,11 @@
      */
     async function loadAppsData() {
         try {
-            const response = await fetch('data/apps.json?v=3.2');
+            const response = await fetch('data/apps.json?v=3.3', { cache: 'no-cache' });
             if (!response.ok) throw new Error('Network error');
             const data = await response.json();
             appsData = data.apps || [];
             populateReportAppOptions();
-            renderApps();
         } catch (err) {
             console.warn('Could not load data/apps.json via fetch:', err);
             if (DOM.appsGrid) {
@@ -180,6 +202,251 @@
                         <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 0.5rem;">To test locally, run <code>python -m http.server 8000</code> or access via GitHub Pages.</p>
                     </div>
                 `;
+            }
+        }
+    }
+
+    /**
+     * Load Pre-Aggregated Store Stats from data/stats.json
+     */
+    async function loadStatsData() {
+        try {
+            const response = await fetch('data/stats.json?v=3.3', { cache: 'no-cache' });
+            if (!response.ok) throw new Error('Stats not found');
+            statsData = await response.json();
+        } catch (err) {
+            console.warn('Could not load data/stats.json:', err);
+            statsData = null;
+        }
+    }
+
+    /**
+     * Match a GitHub release APK filename back to its catalog app entry
+     */
+    function matchAppFromAsset(assetName, apps) {
+        const lower = (assetName || '').toLowerCase();
+        if (!lower.endsWith('.apk')) return null;
+        const normalizedAsset = lower.replace(/-/g, '');
+        let bestMatch = null;
+        let bestLen = 0;
+        for (const app of apps) {
+            const appId = (app.id || '').toLowerCase();
+            const appSlug = (app.name || '').toLowerCase().replace(/[\s-]+/g, '');
+            for (const key of [appId, appSlug]) {
+                if (key && normalizedAsset.includes(key) && key.length > bestLen) {
+                    bestMatch = app;
+                    bestLen = key.length;
+                }
+            }
+        }
+        return bestMatch;
+    }
+
+    /**
+     * Aggregate GitHub Releases JSON into store stats
+     */
+    function aggregateReleases(releases) {
+        let totalDownloads = 0;
+        let totalReleaseAssets = 0;
+        let latestRelease = null;
+        const perApp = {};
+        const validReleases = (releases || []).filter(r => !r.draft);
+
+        for (const rel of validReleases) {
+            const tag = rel.tag_name || '';
+            const publishedAt = rel.published_at || '';
+            const htmlUrl = rel.html_url || '';
+            if (!latestRelease) {
+                latestRelease = { tag, url: htmlUrl, publishedAt };
+            }
+            const seenInRelease = new Set();
+            for (const asset of (rel.assets || [])) {
+                const name = asset.name || '';
+                if (!name.toLowerCase().endsWith('.apk')) continue;
+                const dl = Number(asset.download_count || 0);
+                totalDownloads += dl;
+                totalReleaseAssets += 1;
+
+                const matched = matchAppFromAsset(name, appsData);
+                const appId = matched ? matched.id : name.split('-')[0].toLowerCase();
+                const appName = matched ? matched.name : (appId.charAt(0).toUpperCase() + appId.slice(1));
+
+                if (!perApp[appId]) {
+                    perApp[appId] = {
+                        id: appId,
+                        name: appName,
+                        downloads: 0,
+                        releases: 0,
+                        latestTag: tag,
+                        latestVersion: tag.replace('release-', '').replace(/^v/i, ''),
+                        latestReleaseUrl: htmlUrl,
+                        latestAssetDownloads: dl
+                    };
+                }
+                perApp[appId].downloads += dl;
+                if (!seenInRelease.has(appId)) {
+                    perApp[appId].releases += 1;
+                    seenInRelease.add(appId);
+                }
+            }
+        }
+
+        const topApps = Object.values(perApp).sort((a, b) => (b.downloads - a.downloads) || a.name.localeCompare(b.name));
+        return {
+            totalReleases: validReleases.length,
+            totalReleaseAssets,
+            totalDownloads,
+            latestRelease,
+            perApp,
+            topApps,
+            generatedAt: new Date().toISOString(),
+            source: 'live_github_api'
+        };
+    }
+
+    /**
+     * Refresh GitHub Release download stats live (cached for 15 minutes)
+     */
+    async function refreshLiveGitHubStats() {
+        try {
+            const cachedRaw = localStorage.getItem(STATS_CACHE_KEY);
+            if (cachedRaw) {
+                const cached = JSON.parse(cachedRaw);
+                if (cached && cached.fetchedAt && (Date.now() - cached.fetchedAt < STATS_CACHE_TTL_MS)) {
+                    const staticTime = statsData?.generatedAt ? new Date(statsData.generatedAt).getTime() : 0;
+                    const cachedTime = cached.generatedAt ? new Date(cached.generatedAt).getTime() : 0;
+                    if (!statsData || (Number(cached.totalDownloads || 0) >= Number(statsData.totalDownloads || 0) && cachedTime >= staticTime)) {
+                        statsData = { ...(statsData || {}), ...cached };
+                        renderStatsHUD();
+                        if (appsData.length > 0) renderApps();
+                    }
+                    return;
+                }
+            }
+
+            const allReleases = [];
+            for (let page = 1; page <= 5; page += 1) {
+                const res = await fetch(`https://api.github.com/repos/${STATS_REPO}/releases?per_page=100&page=${page}`, {
+                    headers: { 'Accept': 'application/vnd.github.v3+json' }
+                });
+                if (!res.ok) throw new Error(`GitHub API HTTP ${res.status}`);
+                const batch = await res.json();
+                if (!Array.isArray(batch) || batch.length === 0) break;
+                allReleases.push(...batch);
+                if (batch.length < 100) break;
+            }
+
+            const liveStats = aggregateReleases(allReleases);
+            liveStats.fetchedAt = Date.now();
+            try {
+                localStorage.setItem(STATS_CACHE_KEY, JSON.stringify(liveStats));
+            } catch (_) {
+                // Ignore storage quota errors
+            }
+
+            if (!statsData || liveStats.totalDownloads >= Number(statsData.totalDownloads || 0)) {
+                statsData = { ...(statsData || {}), ...liveStats };
+                renderStatsHUD();
+                if (appsData.length > 0) renderApps();
+            }
+        } catch (err) {
+            if (DOM.statsSourceText && statsData) {
+                DOM.statsSourceText.textContent = 'SYNCED STATS';
+            }
+            console.info('Using pre-synced store stats:', err.message || err);
+        }
+    }
+
+    /**
+     * Format ISO timestamp into compact relative string
+     */
+    function formatRelativeSync(isoStr) {
+        if (!isoStr) return 'Synced';
+        const dt = new Date(isoStr);
+        if (Number.isNaN(dt.getTime())) return 'Synced';
+        const diffSec = Math.max(0, Math.floor((Date.now() - dt.getTime()) / 1000));
+        if (diffSec < 60) return 'Synced just now';
+        if (diffSec < 3600) return `Synced ${Math.floor(diffSec / 60)}m ago`;
+        if (diffSec < 86400) return `Synced ${Math.floor(diffSec / 3600)}h ago`;
+        return `Synced ${dt.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}`;
+    }
+
+    /**
+     * Render Store Telemetry & Download Stats HUD
+     */
+    function renderStatsHUD() {
+        const totalApps = appsData.length || Number(statsData?.catalogApps || 0);
+        const totalPatches = appsData.length
+            ? appsData.reduce((sum, app) => sum + (app.patchCount || (app.patches ? app.patches.length : 0)), 0)
+            : Number(statsData?.totalPatches || 0);
+
+        const hostedCount = appsData.length
+            ? appsData.filter(app => (app.assets || []).some(a => (a.downloadUrl || '').toLowerCase().includes('sda-store'))).length
+            : Number(statsData?.hostedApps || 0);
+        const mirrorCount = Math.max(0, totalApps - hostedCount);
+
+        const totalDownloads = Number(statsData?.totalDownloads || 0);
+        const totalAssets = Number(statsData?.totalReleaseAssets || 0);
+        const totalReleases = Number(statsData?.totalReleases || 0);
+        const latestTag = statsData?.latestRelease?.tag || 'vLatest';
+        const latestUrl = statsData?.latestRelease?.url || `https://github.com/${STATS_REPO}/releases`;
+        const topApps = Array.isArray(statsData?.topApps) ? statsData.topApps.slice(0, 4) : [];
+
+        if (DOM.statTotalDownloads) {
+            DOM.statTotalDownloads.textContent = statsData ? totalDownloads.toLocaleString() : '—';
+        }
+        if (DOM.statReleaseAssets) {
+            DOM.statReleaseAssets.textContent = statsData ? `${totalAssets.toLocaleString()} APKS` : '— APKS';
+        }
+        if (DOM.statTotalApps) {
+            DOM.statTotalApps.textContent = totalApps.toLocaleString();
+        }
+        if (DOM.statTotalPatches) {
+            DOM.statTotalPatches.textContent = totalPatches.toLocaleString();
+        }
+        if (DOM.statTotalReleases) {
+            DOM.statTotalReleases.textContent = statsData ? totalReleases.toLocaleString() : '—';
+        }
+        if (DOM.statLatestBuild) {
+            DOM.statLatestBuild.textContent = latestTag;
+            DOM.statLatestBuild.href = latestUrl;
+        }
+        if (DOM.statsSourceText) {
+            DOM.statsSourceText.textContent = statsData?.source === 'live_github_api' ? 'LIVE RELEASES' : 'SYNCED RELEASES';
+        }
+        if (DOM.statScopeNote) {
+            DOM.statScopeNote.textContent = `${hostedCount} CI-hosted • ${mirrorCount} upstream`;
+        }
+        if (DOM.statUpdatedAt) {
+            DOM.statUpdatedAt.textContent = formatRelativeSync(statsData?.generatedAt);
+        }
+
+        if (DOM.statsTopBuilds) {
+            if (topApps.length === 0) {
+                DOM.statsTopBuilds.innerHTML = '<div class="hud-top-row-skeleton">No release metrics loaded yet.</div>';
+            } else {
+                DOM.statsTopBuilds.innerHTML = topApps.map((item, idx) => `
+                    <button type="button" class="hud-top-row" data-app-id="${escapeHtml(item.id)}" data-release-url="${escapeHtml(item.latestReleaseUrl || latestUrl)}">
+                        <span class="hud-top-row-left">
+                            <span class="hud-top-rank">0${idx + 1}</span>
+                            <span class="hud-top-name">${escapeHtml(item.name)}</span>
+                            <span class="hud-top-ver">${escapeHtml(item.latestTag || '')}</span>
+                        </span>
+                        <span class="hud-top-count">${Number(item.downloads || 0).toLocaleString()} dl</span>
+                    </button>
+                `).join('');
+
+                DOM.statsTopBuilds.querySelectorAll('.hud-top-row').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const targetId = btn.getAttribute('data-app-id');
+                        const relUrl = btn.getAttribute('data-release-url');
+                        if (targetId && appsData.some(a => a.id === targetId)) {
+                            openPatchModal(targetId);
+                        } else if (relUrl) {
+                            window.open(relUrl, '_blank', 'noopener,noreferrer');
+                        }
+                    });
+                });
             }
         }
     }
@@ -228,6 +495,9 @@
 
             const fallbackSrc = getFallbackIconUri(app.name);
             const iconSrc = app.icon ? `${app.icon}?v=3.0` : fallbackSrc;
+            const appStat = statsData && statsData.perApp ? statsData.perApp[app.id] : null;
+            const appDownloads = appStat ? Number(appStat.downloads || 0) : 0;
+            const appReleases = appStat ? Number(appStat.releases || 0) : 0;
 
             return `
                 <article class="app-card" data-app-id="${escapeHtml(app.id)}">
@@ -243,6 +513,7 @@
                                 <div class="app-badges-flex">
                                     <span class="chip-version">${escapeHtml(versionStr)}</span>
                                     <span class="chip-arch">${escapeHtml(archLabel)}</span>
+                                    ${appDownloads > 0 ? `<span class="chip-verified" title="${escapeHtml(`${appDownloads.toLocaleString()} GitHub Release downloads across ${appReleases} CI build(s)`)}"><i class="fa-solid fa-download"></i> ${escapeHtml(appDownloads.toLocaleString())}</span>` : ''}
                                 </div>
                             </div>
                         </div>
@@ -337,6 +608,12 @@
             if (currentSort === 'name') {
                 return a.name.localeCompare(b.name);
             }
+            if (currentSort === 'downloads') {
+                const dlA = Number(statsData?.perApp?.[a.id]?.downloads || 0);
+                const dlB = Number(statsData?.perApp?.[b.id]?.downloads || 0);
+                if (dlB !== dlA) return dlB - dlA;
+                return a.name.localeCompare(b.name);
+            }
             if (currentSort === 'patches') {
                 return (b.patchCount || 0) - (a.patchCount || 0);
             }
@@ -377,6 +654,18 @@
         if (DOM.modalAppArch) {
             DOM.modalAppArch.textContent = archLabel;
         }
+        if (DOM.modalAppDownloads) {
+            const appStat = statsData?.perApp?.[app.id];
+            const dl = Number(appStat?.downloads || 0);
+            const rels = Number(appStat?.releases || 0);
+            if (dl > 0) {
+                DOM.modalAppDownloads.innerHTML = `<i class="fa-solid fa-download"></i> ${escapeHtml(dl.toLocaleString())} downloads`;
+                DOM.modalAppDownloads.title = `Across ${rels} SDA Store CI release(s)`;
+                DOM.modalAppDownloads.classList.remove('hidden');
+            } else {
+                DOM.modalAppDownloads.classList.add('hidden');
+            }
+        }
         DOM.modalPatchCount.textContent = `${app.patchCount || (app.patches || []).length} Patches Applied`;
         DOM.modalDirectDownloadBtn.href = targetAsset ? targetAsset.downloadUrl : '#';
         DOM.modalDirectDownloadBtn.setAttribute('download', targetAsset ? targetAsset.name : 'app.apk');
@@ -388,6 +677,13 @@
 
         DOM.patchModal.classList.remove('hidden');
         document.body.style.overflow = 'hidden';
+
+        if (typeof window.gtag === 'function') {
+            window.gtag('event', 'view_patches', {
+                app_id: app.id,
+                app_name: app.name
+            });
+        }
     }
 
     function closePatchModal() {
@@ -580,6 +876,12 @@
                 const url = btn.getAttribute('href');
                 if (url && url !== '#' && !url.startsWith('javascript:')) {
                     showToast(`Downloading ${appName}...`);
+                    if (typeof window.gtag === 'function') {
+                        window.gtag('event', 'apk_download', {
+                            app_name: appName,
+                            download_url: url
+                        });
+                    }
                 }
             }
         });

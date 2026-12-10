@@ -1,6 +1,16 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-4M11MF4TGN"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-4M11MF4TGN');
+    </script>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     
@@ -155,7 +165,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     
     <!-- Master Design System Stylesheet -->
-    <link rel="stylesheet" href="css/style.css?v=3.2">
+    <link rel="stylesheet" href="css/style.css?v=3.3">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230a0a0a'><circle cx='12' cy='12' r='10'/></svg>">
 </head>
 <body>
@@ -207,33 +217,100 @@
 
     <!-- Main Content Container -->
     <main class="main-bounds">
-        <!-- Hero Section -->
+        <!-- Hero Section + Store Telemetry HUD -->
         <section class="hero-section">
-            <!-- Hero Statement -->
-            <h1 class="hero-title">
-                <span class="hero-title-main">PRE-PATCHED</span>
-                <span class="hero-title-serif stroke-text">APPLICATIONS</span>
-            </h1>
+            <div class="hero-grid">
+                <div class="hero-primary">
+                    <!-- Hero Statement -->
+                    <h1 class="hero-title">
+                        <span class="hero-title-main">PRE-PATCHED</span>
+                        <span class="hero-title-serif stroke-text">APPLICATIONS</span>
+                    </h1>
 
-            <!-- Caption -->
-            <p class="hero-subtext">
-                Pure APKs built with zero additional permissions, zero data tracking, and zero information collection.
-            </p>
+                    <!-- Caption -->
+                    <p class="hero-subtext">
+                        Pure APKs built with zero additional permissions, zero data tracking, and zero information collection.
+                    </p>
 
-            <!-- Action Buttons Row -->
-            <div class="hero-actions-row">
-                <a href="#catalog" class="btn btn-primary">
-                    <span>Explore Software Catalog</span>
-                    <i class="fa-solid fa-arrow-down"></i>
-                </a>
-                <a href="https://github.com/sda-store/SDA-Store/actions" target="_blank" rel="noopener" class="btn btn-secondary" title="View live automated build and patching pipelines">
-                    <i class="fa-solid fa-play" style="font-size: 0.75rem; color: #10b981;"></i>
-                    <span>GitHub Actions CI</span>
-                </a>
-                <button id="obtainiumGuideBtn" class="btn btn-secondary">
-                    <i class="fa-solid fa-arrows-rotate"></i>
-                    <span>Auto-Update Setup</span>
-                </button>
+                    <!-- Action Buttons Row -->
+                    <div class="hero-actions-row">
+                        <a href="#catalog" class="btn btn-primary">
+                            <span>Explore Software Catalog</span>
+                            <i class="fa-solid fa-arrow-down"></i>
+                        </a>
+                        <a href="https://github.com/sda-store/SDA-Store/actions" target="_blank" rel="noopener" class="btn btn-secondary" title="View live automated build and patching pipelines">
+                            <i class="fa-solid fa-play" style="font-size: 0.75rem; color: #10b981;"></i>
+                            <span>GitHub Actions CI</span>
+                        </a>
+                        <button id="obtainiumGuideBtn" class="btn btn-secondary">
+                            <i class="fa-solid fa-arrows-rotate"></i>
+                            <span>Auto-Update Setup</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Live Store Telemetry & Download Stats HUD -->
+                <aside class="telemetry-hud" aria-label="SDA Store Download and Catalog Statistics">
+                    <div class="card-top-accent-emerald"></div>
+
+                    <div class="hud-header-bar">
+                        <div class="hud-title-group">
+                            <i class="fa-solid fa-terminal"></i>
+                            <span class="hud-title-text">STORE_TELEMETRY // STATS</span>
+                        </div>
+                        <span class="hud-live-badge" id="statsLiveBadge" title="Aggregated from GitHub Release asset download counts">
+                            <span class="hud-live-dot"></span>
+                            <span id="statsSourceText">LIVE RELEASES</span>
+                        </span>
+                    </div>
+
+                    <div class="hud-hero-stat">
+                        <div class="hud-hero-stat-left">
+                            <span class="hud-eyebrow">TOTAL SDA RELEASE DOWNLOADS</span>
+                            <div class="hud-big-number-row">
+                                <span class="hud-big-number" id="statTotalDownloads">—</span>
+                                <span class="hud-unit-chip" id="statReleaseAssets">— APKS</span>
+                            </div>
+                        </div>
+                        <a href="https://github.com/SDA-Store/sda-store.github.io/releases" target="_blank" rel="noopener" class="hud-ext-link" aria-label="View all GitHub Releases" title="Inspect all GitHub Releases">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
+
+                    <div class="hud-metrics-grid">
+                        <div class="hud-metric-cell">
+                            <span class="hud-metric-label">CATALOG APPS</span>
+                            <span class="hud-metric-value" id="statTotalApps">—</span>
+                        </div>
+                        <div class="hud-metric-cell">
+                            <span class="hud-metric-label">PATCHES APPLIED</span>
+                            <span class="hud-metric-value" id="statTotalPatches">—</span>
+                        </div>
+                        <div class="hud-metric-cell">
+                            <span class="hud-metric-label">CI RELEASES</span>
+                            <span class="hud-metric-value" id="statTotalReleases">—</span>
+                        </div>
+                        <div class="hud-metric-cell">
+                            <span class="hud-metric-label">LATEST BUILD</span>
+                            <a class="hud-metric-value hud-metric-link" id="statLatestBuild" href="https://github.com/SDA-Store/sda-store.github.io/releases" target="_blank" rel="noopener">—</a>
+                        </div>
+                    </div>
+
+                    <div class="hud-spotlight-box">
+                        <div class="hud-spotlight-header">
+                            <span>TOP DOWNLOADED BUILDS</span>
+                            <span class="hud-spotlight-sub">GITHUB RELEASES</span>
+                        </div>
+                        <div class="hud-top-list" id="statsTopBuilds">
+                            <div class="hud-top-row-skeleton">Loading release stats...</div>
+                        </div>
+                    </div>
+
+                    <div class="hud-footer-bar">
+                        <span id="statScopeNote">SDA CI Releases + Catalog</span>
+                        <span id="statUpdatedAt">Syncing...</span>
+                    </div>
+                </aside>
             </div>
         </section>
 
@@ -276,6 +353,7 @@
                             <i class="fa-solid fa-arrow-down-short-wide"></i>
                             <select id="sortFilter" class="select-native" aria-label="Sort Filter">
                                 <option value="name">Name (A-Z)</option>
+                                <option value="downloads">Most Downloaded</option>
                                 <option value="patches">Most Patches</option>
                                 <option value="updated">Recently Updated</option>
                             </select>
@@ -416,9 +494,9 @@
                     <h3 style="font-size: 1.15rem; margin-bottom: 0.75rem; border-bottom: 1px solid rgba(0,0,0,0.08); padding-bottom: 0.35rem;">Media & Video (13 Apps)</h3>
                     <ul style="list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 0.85rem;">
                         <li style="padding: 0.85rem; border: 1px solid rgba(0,0,0,0.1); border-radius: 6px;">
-                            <strong><a href="?app=moviebox">MovieBox</a></strong> <small>v6</small>
+                            <strong><a href="?app=moviebox">MovieBox</a></strong> <small>v91</small>
                             <p style="font-size: 0.85rem; margin: 0.4rem 0;">Patched MovieBox by SDA Store with ad-removal, VIP streaming unlock, download enable, and UI decluttering.</p>
-                            <a href="https://github.com/sda-store/SDA-Store/releases/download/v6/moviebox-patched-arm64-v8a.apk" style="font-size: 0.8rem; font-weight: 600;">Direct APK Download (ARM64)</a>
+                            <a href="https://github.com/SDA-Store/sda-store.github.io/releases/download/v91/moviebox-patched-arm64-v8a.apk" style="font-size: 0.8rem; font-weight: 600;">Direct APK Download (ARM64)</a>
                         </li>
                         <li style="padding: 0.85rem; border: 1px solid rgba(0,0,0,0.1); border-radius: 6px;">
                             <strong><a href="?app=atvtools">atvTools</a></strong> <small>v1.3.2</small>
@@ -476,9 +554,9 @@
                             <a href="https://github.com/nullcpy/rvb/releases/download/stable/vix-ajstrick81-android-tv-v4.47.2_tv-all.apk" style="font-size: 0.8rem; font-weight: 600;">Direct APK Download (UNIVERSAL)</a>
                         </li>
                         <li style="padding: 0.85rem; border: 1px solid rgba(0,0,0,0.1); border-radius: 6px;">
-                            <strong><a href="?app=youtube">YouTube</a></strong> <small>v7</small>
+                            <strong><a href="?app=youtube">YouTube</a></strong> <small>v101</small>
                             <p style="font-size: 0.85rem; margin: 0.4rem 0;">Patched YouTube by SDA Store using Morphe engine with ad-removal, background play, SponsorBlock, Return Dislike, AMOLED black theme, and zero telemetry.</p>
-                            <a href="https://github.com/sda-store/SDA-Store/releases/download/v7/youtube-patched-arm64-v8a.apk" style="font-size: 0.8rem; font-weight: 600;">Direct APK Download (ARM64)</a>
+                            <a href="https://github.com/SDA-Store/sda-store.github.io/releases/download/v101/youtube-patched-arm64-v8a.apk" style="font-size: 0.8rem; font-weight: 600;">Direct APK Download (ARM64)</a>
                         </li>
                     </ul>
                 </div>
@@ -541,9 +619,9 @@
                             <a href="https://github.com/nullcpy/rvb/releases/download/stable/google-news-docbt-v5.163.0.947799485-arm64-v8a.apk" style="font-size: 0.8rem; font-weight: 600;">Direct APK Download (ARM64)</a>
                         </li>
                         <li style="padding: 0.85rem; border: 1px solid rgba(0,0,0,0.1); border-radius: 6px;">
-                            <strong><a href="?app=instagram">Instagram</a></strong> <small>v7</small>
+                            <strong><a href="?app=instagram">Instagram</a></strong> <small>v37</small>
                             <p style="font-size: 0.85rem; margin: 0.4rem 0;">Patched Instagram by SDA Store with premium feature unlock, ad-free experience, privacy enhancements, and zero tracking.</p>
-                            <a href="https://github.com/sda-store/SDA-Store/releases/download/v7/instagram-patched-arm64-v8a.apk" style="font-size: 0.8rem; font-weight: 600;">Direct APK Download (ARM64)</a>
+                            <a href="https://github.com/SDA-Store/sda-store.github.io/releases/download/v37/instagram-patched-arm64-v8a.apk" style="font-size: 0.8rem; font-weight: 600;">Direct APK Download (ARM64)</a>
                         </li>
                         <li style="padding: 0.85rem; border: 1px solid rgba(0,0,0,0.1); border-radius: 6px;">
                             <strong><a href="?app=messenger">Messenger</a></strong> <small>v583.0.0.29.95</small>
@@ -576,9 +654,9 @@
                             <a href="https://github.com/nullcpy/rvb/releases/download/260310/threads-hushthreads-v451.0.0.51.80-arm64-v8a.apk" style="font-size: 0.8rem; font-weight: 600;">Direct APK Download (ARM64)</a>
                         </li>
                         <li style="padding: 0.85rem; border: 1px solid rgba(0,0,0,0.1); border-radius: 6px;">
-                            <strong><a href="?app=tiktok">TikTok</a></strong> <small>v7</small>
+                            <strong><a href="?app=tiktok">TikTok</a></strong> <small>v14</small>
                             <p style="font-size: 0.85rem; margin: 0.4rem 0;">Patched TikTok by SDA Store with premium feature unlock, ad-free experience, privacy enhancements, and zero tracking.</p>
-                            <a href="https://github.com/sda-store/SDA-Store/releases/download/v7/tiktok-patched-arm64-v8a.apk" style="font-size: 0.8rem; font-weight: 600;">Direct APK Download (ARM64)</a>
+                            <a href="https://github.com/SDA-Store/sda-store.github.io/releases/download/v14/tiktok-patched-arm64-v8a.apk" style="font-size: 0.8rem; font-weight: 600;">Direct APK Download (ARM64)</a>
                         </li>
                         <li style="padding: 0.85rem; border: 1px solid rgba(0,0,0,0.1); border-radius: 6px;">
                             <strong><a href="?app=twitter">Twitter</a></strong> <small>v12.35.0-prod.01</small>
@@ -1105,6 +1183,7 @@
                         <div class="modal-app-tags">
                             <span id="modalAppVersion" class="chip-version">v1.0.0</span>
                             <span id="modalAppArch" class="chip-arch">ARM64-v8a</span>
+                            <span id="modalAppDownloads" class="chip-verified hidden"></span>
                         </div>
                     </div>
                 </div>
@@ -1348,6 +1427,6 @@
     </footer>
 
     <!-- Application Script -->
-    <script src="js/app.js?v=3.2"></script>
+    <script src="js/app.js?v=3.3"></script>
 </body>
 </html>

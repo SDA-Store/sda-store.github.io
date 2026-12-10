@@ -40,9 +40,12 @@ jobs:
           python -m pip install --upgrade pip
           pip install Pillow
 
-      - name: Generate SEO Sitemaps & AI Manifests
+      - name: Generate Store Stats, SEO Sitemaps & AI Manifests
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           python scripts/generate_og_image.py || true
+          python scripts/generate_stats.py || true
           python scripts/generate_sitemaps.py
 
       - name: Upload Artifact
