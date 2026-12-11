@@ -1,46 +1,56 @@
 {
   "repo": "SDA-Store/sda-store.github.io",
-  "generatedAt": "2026-12-10T05:02:00Z",
+  "generatedAt": "2026-12-11T07:13:06Z",
   "source": "github_api",
-  "catalogApps": 136,
-  "totalPatches": 1096,
-  "hostedApps": 4,
-  "mirrorApps": 132,
+  "catalogApps": 173,
+  "totalPatches": 1880,
+  "hostedApps": 2,
+  "mirrorApps": 171,
   "categories": {
-    "Media & Video": 13,
-    "Tools & Privacy": 99,
-    "Social & News": 12,
-    "Education": 5,
-    "Music & Audio": 7
+    "Media & Video": 17,
+    "Tools & Privacy": 123,
+    "Education": 8,
+    "Social & News": 14,
+    "Music & Audio": 11
   },
-  "totalReleases": 73,
-  "totalReleaseAssets": 88,
-  "totalDownloads": 186,
+  "totalReleases": 75,
+  "totalReleaseAssets": 90,
+  "totalDownloads": 199,
   "latestRelease": {
-    "tag": "v101",
-    "url": "https://github.com/SDA-Store/sda-store.github.io/releases/tag/v101",
-    "publishedAt": "2026-12-10T02:36:07Z"
+    "tag": "v104",
+    "url": "https://github.com/SDA-Store/sda-store.github.io/releases/tag/v104",
+    "publishedAt": "2026-12-11T06:41:08Z"
   },
   "perApp": {
+    "capcut": {
+      "id": "capcut",
+      "name": "CapCut",
+      "downloads": 2,
+      "releases": 1,
+      "latestTag": "v104",
+      "latestVersion": "104",
+      "latestReleaseUrl": "https://github.com/SDA-Store/sda-store.github.io/releases/tag/v104",
+      "latestAssetDownloads": 2
+    },
     "youtube": {
       "id": "youtube",
       "name": "YouTube",
-      "downloads": 38,
-      "releases": 24,
-      "latestTag": "v101",
-      "latestVersion": "101",
-      "latestReleaseUrl": "https://github.com/SDA-Store/sda-store.github.io/releases/tag/v101",
-      "latestAssetDownloads": 1
+      "downloads": 42,
+      "releases": 25,
+      "latestTag": "v102",
+      "latestVersion": "102",
+      "latestReleaseUrl": "https://github.com/SDA-Store/sda-store.github.io/releases/tag/v102",
+      "latestAssetDownloads": 3
     },
     "moviebox": {
       "id": "moviebox",
       "name": "MovieBox",
-      "downloads": 134,
+      "downloads": 141,
       "releases": 55,
       "latestTag": "v91",
       "latestVersion": "91",
       "latestReleaseUrl": "https://github.com/SDA-Store/sda-store.github.io/releases/tag/v91",
-      "latestAssetDownloads": 6
+      "latestAssetDownloads": 13
     },
     "instagram": {
       "id": "instagram",
@@ -67,22 +77,22 @@
     {
       "id": "moviebox",
       "name": "MovieBox",
-      "downloads": 134,
+      "downloads": 141,
       "releases": 55,
       "latestTag": "v91",
       "latestVersion": "91",
       "latestReleaseUrl": "https://github.com/SDA-Store/sda-store.github.io/releases/tag/v91",
-      "latestAssetDownloads": 6
+      "latestAssetDownloads": 13
     },
     {
       "id": "youtube",
       "name": "YouTube",
-      "downloads": 38,
-      "releases": 24,
-      "latestTag": "v101",
-      "latestVersion": "101",
-      "latestReleaseUrl": "https://github.com/SDA-Store/sda-store.github.io/releases/tag/v101",
-      "latestAssetDownloads": 1
+      "downloads": 42,
+      "releases": 25,
+      "latestTag": "v102",
+      "latestVersion": "102",
+      "latestReleaseUrl": "https://github.com/SDA-Store/sda-store.github.io/releases/tag/v102",
+      "latestAssetDownloads": 3
     },
     {
       "id": "instagram",
@@ -103,6 +113,16 @@
       "latestVersion": "14",
       "latestReleaseUrl": "https://github.com/SDA-Store/sda-store.github.io/releases/tag/v14",
       "latestAssetDownloads": 3
+    },
+    {
+      "id": "capcut",
+      "name": "CapCut",
+      "downloads": 2,
+      "releases": 1,
+      "latestTag": "v104",
+      "latestVersion": "104",
+      "latestReleaseUrl": "https://github.com/SDA-Store/sda-store.github.io/releases/tag/v104",
+      "latestAssetDownloads": 2
     }
   ]
 }

@@ -131,8 +131,8 @@ def is_newer_version(new_v, current_v):
         return False
     return parse_version(new_v) > parse_version(current_v)
 
-# Applications supported for automated headless building in GitHub Actions CI
-AUTONOMOUS_BUILD_APPS = {'moviebox', 'capcut', 'youtube', 'youtubemusic', 'reddit'}
+# Applications supported for automated self-hosted building in GitHub Actions CI
+AUTONOMOUS_BUILD_APPS = {'moviebox', 'capcut'}
 
 def main():
     trigger_actions = "--trigger" in sys.argv

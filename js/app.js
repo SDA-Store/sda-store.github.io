@@ -495,7 +495,8 @@
 
             const fallbackSrc = getFallbackIconUri(app.name);
             const iconSrc = app.icon ? `${app.icon}?v=3.0` : fallbackSrc;
-            const appStat = statsData && statsData.perApp ? statsData.perApp[app.id] : null;
+            const isSdaHosted = (app.assets || []).some(a => (a.downloadUrl || '').toLowerCase().includes('sda-store'));
+            const appStat = isSdaHosted && statsData && statsData.perApp ? statsData.perApp[app.id] : null;
             const appDownloads = appStat ? Number(appStat.downloads || 0) : 0;
             const appReleases = appStat ? Number(appStat.releases || 0) : 0;
 
@@ -655,7 +656,8 @@
             DOM.modalAppArch.textContent = archLabel;
         }
         if (DOM.modalAppDownloads) {
-            const appStat = statsData?.perApp?.[app.id];
+            const isSdaHosted = (app.assets || []).some(a => (a.downloadUrl || '').toLowerCase().includes('sda-store'));
+            const appStat = isSdaHosted ? statsData?.perApp?.[app.id] : null;
             const dl = Number(appStat?.downloads || 0);
             const rels = Number(appStat?.releases || 0);
             if (dl > 0) {

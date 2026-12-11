@@ -12,6 +12,7 @@ import urllib.request
 import datetime
 
 DATA_PATH = os.path.join(os.path.dirname(os.path.dirname(__file__)), 'data', 'apps.json')
+SELF_HOSTED_IDS = {'moviebox', 'capcut'}
 
 def fetch_json(url):
     headers = {
@@ -50,9 +51,11 @@ def sync_catalog(repo_name='sda-store/SDA-Store'):
         print(f"Retrieved {len(releases)} release(s). Processing assets...")
         updated_count = 0
 
-        # Scan releases from newest to oldest
+        # Scan releases from newest to oldest for self-hosted SDA Store apps only
         for app in catalog.get('apps', []):
             app_id = app.get('id', '').lower()
+            if app_id not in SELF_HOSTED_IDS:
+                continue
             app_name_clean = app.get('name', '').lower().replace(' ', '').replace('-', '')
 
             for release in releases:

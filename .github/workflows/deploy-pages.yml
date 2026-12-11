@@ -1,6 +1,9 @@
 name: Deploy SDA Store to GitHub Pages
 
 on:
+  schedule:
+    # Sync NullStore catalog, stats, and sitemaps every 12 hours
+    - cron: '30 */12 * * *'
   push:
     branches:
       - main
@@ -40,10 +43,11 @@ jobs:
           python -m pip install --upgrade pip
           pip install Pillow
 
-      - name: Generate Store Stats, SEO Sitemaps & AI Manifests
+      - name: Sync NullStore Catalog, Store Stats, SEO Sitemaps & AI Manifests
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          python scripts/sync_from_nullcpy.py || true
           python scripts/generate_og_image.py || true
           python scripts/generate_stats.py || true
           python scripts/generate_sitemaps.py
