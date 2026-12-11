@@ -82,6 +82,14 @@ setup_morphe_tools() {
             fi
             echo "Downloaded hxreborn patches to $TOOLS_DIR/hxreborn-patches.mpp"
         fi
+    elif [ "$patch_source" = "kveld9" ]; then
+        if [ ! -f "$TOOLS_DIR/kveld9-patches.mpp" ]; then
+            echo "Downloading kveld9/kveld-extra-morphe-patches bundle (CapCut)..."
+            PATCH_URL=$(curl -sL https://codeberg.org/api/v1/repos/kveld9/kveld-extra-morphe-patches/releases/latest | grep -o 'https://[^"]*patches-[^"]*\.mpp' | head -n 1)
+            [ -z "$PATCH_URL" ] && PATCH_URL="https://codeberg.org/kveld9/kveld-extra-morphe-patches/releases/download/v1.36.4/patches-1.36.4.mpp"
+            curl -sL "$PATCH_URL" -o "$TOOLS_DIR/kveld9-patches.mpp"
+            echo "Downloaded kveld9 patches to $TOOLS_DIR/kveld9-patches.mpp"
+        fi
     else
         # Official MorpheApp/morphe-patches for YouTube & YouTube Music
         if [ ! -f "$TOOLS_DIR/morphe-patches.mpp" ]; then
@@ -145,6 +153,44 @@ fetch_base_apk() {
             echo "Fallback to official redirect endpoint..."
             curl -sL -f -A "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36" \
                 "https://h5-api.aoneroom.com/pkg/redirect?pkg=com.community.oneroom" -o "$base_path"
+        fi
+        return 0
+    fi
+
+    if [ "$app" = "capcut" ]; then
+        local capcut_ver
+        capcut_ver=$(python3 -c '
+import json, urllib.request
+try:
+    req = urllib.request.Request("https://codeberg.org/kveld9/kveld-extra-morphe-patches/raw/branch/main/patches-list.json", headers={"User-Agent": "SDA-Store"})
+    with urllib.request.urlopen(req, timeout=15) as r:
+        data = json.load(r)
+    patches = data.get("patches", data) if isinstance(data, dict) else data
+    for p in patches:
+        for pkg in (p.get("compatiblePackages") or []):
+            if pkg.get("packageName") == "com.lemon.lvoverseas" and pkg.get("targets"):
+                v = pkg["targets"][0].get("version", "")
+                if v:
+                    print(v)
+                    raise SystemExit(0)
+except Exception:
+    pass
+' 2>/dev/null || true)
+        [ -z "$capcut_ver" ] && capcut_ver="20.5.0"
+
+        echo "Fetching verified kveld9-compatible CapCut base APK (v${capcut_ver} - com.lemon.lvoverseas)..."
+        python3 scripts/apkmirror_download.py \
+            --app-url "https://www.apkmirror.com/apk/bytedance-pte-ltd/capcut" \
+            --version "$capcut_ver" \
+            --arch "arm64-v8a" \
+            --output "$base_path" || true
+
+        if [ ! -f "$base_path" ] || [ ! -s "$base_path" ] || [ $(wc -c < "$base_path" 2>/dev/null || echo 0) -lt 10000000 ]; then
+            echo "Fallback to Uptodown release for CapCut v${capcut_ver}..."
+            python3 scripts/uptodown.py download "https://viamaker.en.uptodown.com/android" "$capcut_ver" "$base_path" "arm64-v8a" || true
+            if [ ! -f "$base_path" ] && [ -f "$WORKSPACE/base-${app}.apkm" ]; then
+                mv "$WORKSPACE/base-${app}.apkm" "$base_path"
+            fi
         fi
         return 0
     fi
@@ -215,6 +261,14 @@ patch_app() {
             -f \
             -o "$output_apk" \
             "$base_apk"
+    elif [ "$app" = "capcut" ]; then
+        setup_morphe_tools "kveld9"
+        echo "Patching CapCut using Morphe CLI & kveld9 extra patches (com.lemon.lvoverseas)..."
+        java -jar "$TOOLS_DIR/morphe-cli.jar" patch \
+            -p "$TOOLS_DIR/kveld9-patches.mpp" \
+            -f \
+            -o "$output_apk" \
+            "$base_apk"
     elif [ "$app" = "youtube" ]; then
         setup_morphe_tools "morphe"
         echo "Patching YouTube using official Morphe CLI & Morphe patches (com.google.android.youtube)..."
@@ -257,6 +311,9 @@ case "$TARGET" in
     moviebox)
         patch_app "moviebox"
         ;;
+    capcut)
+        patch_app "capcut"
+        ;;
     youtube)
         patch_app "youtube"
         ;;
@@ -289,7 +346,7 @@ case "$TARGET" in
         ;;
     all|all-flagships)
         echo "Building flagship apps suite..."
-        for a in moviebox youtube youtube-music reddit; do
+        for a in moviebox capcut youtube youtube-music reddit; do
             echo "--- Starting patch for $a ---"
             patch_app "$a" || true
         done

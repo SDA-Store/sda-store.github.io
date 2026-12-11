@@ -53,6 +53,13 @@ def get_latest_github_release(repo):
         return data['tag_name']
     return None
 
+def get_latest_codeberg_release(repo):
+    url = f"https://codeberg.org/api/v1/repos/{repo}/releases/latest"
+    data = fetch_json(url)
+    if data and 'tag_name' in data:
+        return data['tag_name']
+    return None
+
 def get_moviebox_latest_version():
     try:
         # Check official CDN redirect URL for MovieBox
@@ -125,7 +132,7 @@ def is_newer_version(new_v, current_v):
     return parse_version(new_v) > parse_version(current_v)
 
 # Applications supported for automated headless building in GitHub Actions CI
-AUTONOMOUS_BUILD_APPS = {'moviebox', 'youtube', 'youtubemusic', 'reddit'}
+AUTONOMOUS_BUILD_APPS = {'moviebox', 'capcut', 'youtube', 'youtubemusic', 'reddit'}
 
 def main():
     trigger_actions = "--trigger" in sys.argv
@@ -140,14 +147,17 @@ def main():
     print("Checking upstream patch releases...")
     latest_morphe_app = get_latest_github_release("MorpheApp/morphe-patches") or "v1.48.0"
     latest_morphe_hx = get_latest_github_release("hxreborn/morphe-patches") or "v1.59.0"
+    latest_kveld9 = get_latest_codeberg_release("kveld9/kveld-extra-morphe-patches") or "v1.36.4"
     latest_revanced = get_latest_github_release("inotia00/revanced-patches") or "v5.14.1"
 
     curr_morphe_app = state.get('morphe_app_patches', '')
     curr_morphe_hx = state.get('morphe_hx_patches', '')
+    curr_kveld9 = state.get('kveld9_extra_patches', '')
     curr_revanced = state.get('revanced_patches', '')
 
     print(f"Morphe YouTube Patches (MorpheApp): current={curr_morphe_app} | upstream={latest_morphe_app}")
     print(f"Morphe MovieBox Patches (hxreborn): current={curr_morphe_hx} | upstream={latest_morphe_hx}")
+    print(f"Morphe CapCut Patches (kveld9): current={curr_kveld9} | upstream={latest_kveld9}")
     print(f"ReVanced Patches: current={curr_revanced} | upstream={latest_revanced}")
 
     if is_newer_version(latest_morphe_app, curr_morphe_app):
@@ -159,6 +169,11 @@ def main():
         print(f"==> NEW MORPHE MOVIEBOX PATCH BUNDLE: {latest_morphe_hx}! Queueing MovieBox rebuild...")
         updated_apps.add('moviebox')
         state['morphe_hx_patches'] = latest_morphe_hx
+
+    if is_newer_version(latest_kveld9, curr_kveld9):
+        print(f"==> NEW KVELD9 CAPCUT PATCH BUNDLE: {latest_kveld9}! Queueing CapCut rebuild...")
+        updated_apps.add('capcut')
+        state['kveld9_extra_patches'] = latest_kveld9
 
     if is_newer_version(latest_revanced, curr_revanced):
         print(f"==> NEW REVANCED PATCH BUNDLE: {latest_revanced}! Queueing Reddit rebuild...")

@@ -13,5 +13,6 @@
     "twitter": "12.50.0-prod.01"
   },
   "morphe_app_patches": "v2.5.0",
-  "morphe_hx_patches": "v1.102.0"
+  "morphe_hx_patches": "v1.102.0",
+  "kveld9_extra_patches": "v1.36.4"
 }

@@ -66,7 +66,7 @@ def generate_sitemap_xml(catalog):
         lastmod = pub_at[:10] if pub_at else now_iso
 
         # Flagships get higher priority
-        priority = "0.9" if app_id in ['moviebox', 'youtube', 'youtubemusic', 'reddit', 'cricbuzz', 'discord', 'twitter', 'instagram'] else "0.7"
+        priority = "0.9" if app_id in ['moviebox', 'capcut', 'youtube', 'youtubemusic', 'reddit', 'cricbuzz', 'discord', 'twitter', 'instagram'] else "0.7"
 
         # 1. Direct root domain
         xml_lines.append('  <url>')
@@ -99,7 +99,7 @@ def generate_llms_txt(catalog):
     """
     apps = catalog.get('apps', [])
     categories = sorted(list(set(a.get('category', 'Tools & Privacy') for a in apps)))
-    flagships = ['moviebox', 'cricbuzz', 'youtube', 'youtubemusic', 'reddit', 'discord', 'twitter', 'instagram', 'bravebrowser', 'spotify']
+    flagships = ['moviebox', 'capcut', 'cricbuzz', 'youtube', 'youtubemusic', 'reddit', 'discord', 'twitter', 'instagram', 'bravebrowser', 'spotify']
     flagship_apps = [a for a in apps if a.get('id') in flagships]
 
     lines = [

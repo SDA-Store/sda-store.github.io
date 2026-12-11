@@ -11,6 +11,7 @@ on:
         options:
           - 'all-flagships'
           - 'moviebox'
+          - 'capcut'
           - 'youtube'
           - 'youtubemusic'
           - 'reddit'
@@ -67,6 +68,25 @@ jobs:
       - name: Prepare Workspace & Directories
         run: |
           mkdir -p workspace tools build_output
+
+      - name: Resolve Pinned CapCut Version from kveld9 Patches
+        id: capcut_ver
+        if: ${{ (github.event.inputs.target_app == 'capcut' || github.event.inputs.target_app == 'all-flagships') && github.event.inputs.custom_apk_url == '' }}
+        run: |
+          VER=$(python3 -c 'import json, urllib.request; data=json.load(urllib.request.urlopen("https://codeberg.org/kveld9/kveld-extra-morphe-patches/raw/branch/main/patches-list.json", timeout=15)); patches=data.get("patches", data) if isinstance(data, dict) else data; vers=[t.get("version") for p in patches for pkg in (p.get("compatiblePackages") or []) if pkg.get("packageName")=="com.lemon.lvoverseas" for t in (pkg.get("targets") or []) if t.get("version")]; print(vers[0] if vers else "20.5.0")' 2>/dev/null || echo "20.5.0")
+          echo "version=${VER:-20.5.0}" >> "$GITHUB_OUTPUT"
+
+      - name: Download Base APK from APKMirror (for CapCut)
+        if: ${{ (github.event.inputs.target_app == 'capcut' || github.event.inputs.target_app == 'all-flagships') && github.event.inputs.custom_apk_url == '' }}
+        uses: Yakov5776/gh-apkmirror-dl@v1.3
+        continue-on-error: true
+        with:
+          org: "bytedance-pte-ltd"
+          repo: "capcut"
+          version: "${{ steps.capcut_ver.outputs.version || '20.5.0' }}"
+          bundle: "false"
+          filename: "workspace/base-capcut.apk"
+          overwrite: "true"
 
       # Optional: APKMirror trusted downloader for Google/Play Store apps
       - name: Download Base APK from APKMirror (for YouTube fallback)

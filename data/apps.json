@@ -755,14 +755,22 @@
       "category": "Tools & Privacy",
       "brand": "SDA Store",
       "version": "9.0.0",
-      "releaseUrl": "https://github.com/sda-store/SDA-Store/releases",
+      "releaseUrl": "https://github.com/SDA-Store/sda-store.github.io/releases",
       "publishedAt": "2026-10-18T16:16:27Z",
       "icon": "assets/icons/capcut.png",
-      "description": "Patched CapCut by SDA Store with premium feature unlock, ad-free experience, privacy enhancements, and zero tracking.",
-      "patchCount": 2,
+      "description": "Patched CapCut by SDA Store using Morphe engine with Premium & Ultra HD 4K export unlocked, watermark removal, region bypass, and telemetry stripped.",
+      "patchCount": 10,
       "patches": [
-        "Bypass effects region restriction",
-        "Unlock Premium"
+        "Unlock Premium",
+        "Unlock Premium Templates",
+        "Unlock Ultra HD Export",
+        "Remove Watermark",
+        "Bypass Effects Region Restriction",
+        "Bypass GeoBlock Region Restriction",
+        "Bypass Signature Check",
+        "Skip Unsafe-Package Warning",
+        "Block Telemetry & Trackers",
+        "VPN & Proxy Compatibility"
       ],
       "assets": [
         {

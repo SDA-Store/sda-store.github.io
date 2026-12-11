@@ -1,0 +1,11 @@
+[CapCut-kveld9]
+enabled = true
+pkg-name = "com.lemon.lvoverseas"
+app-name = "CapCut"
+patches-source = "kveld9/kveld-extra-morphe-patches"
+patches-source-host = "codeberg"
+brand = "SDA Store"
+build-mode = "apk"
+patches-version = "stable"
+apkmirror-dlurl = "https://www.apkmirror.com/apk/bytedance-pte-ltd/capcut"
+uptodown-dlurl = "https://viamaker.en.uptodown.com/android"
