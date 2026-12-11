@@ -1364,6 +1364,13 @@ body {
   width: 100%;
 }
 
+.action-row-secondary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  width: 100%;
+}
+
 .btn-apk-download {
   width: 100%;
   padding: 0.72rem 1rem;
@@ -1393,12 +1400,12 @@ body {
 .btn-releases-ghost,
 .btn-obtainium-ghost {
   width: 100%;
-  padding: 0.62rem 1rem;
+  padding: 0.58rem 0.75rem;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
   border-radius: 9999px;
   border: 1px solid var(--border-subtle);
   background-color: var(--bg-card-subtle);
@@ -1407,9 +1414,10 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 6px;
   cursor: pointer;
   white-space: nowrap;
+  min-width: 0;
   transition: all 0.2s var(--ease-apple);
 }
 

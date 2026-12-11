@@ -1,11 +1,12 @@
 {
   "storeName": "SDA Store",
   "storeDescription": "Fast, modern catalog for clean, automated patched Android APKs.",
-  "updatedAt": "2026-12-11T07:13:05Z",
+  "updatedAt": "2026-12-11T07:36:18Z",
   "appsCount": 173,
   "apps": [
     {
       "id": "moviebox",
+      "packageName": "com.community.oneroom",
       "name": "MovieBox",
       "category": "Media & Video",
       "brand": "SDA Store",
@@ -33,6 +34,7 @@
     },
     {
       "id": "capcut",
+      "packageName": "com.lemon.lvoverseas",
       "name": "CapCut",
       "category": "Tools & Privacy",
       "brand": "SDA Store",
@@ -93,7 +95,8 @@
           "size": 14179460,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/acalendar-hxreborn-v2.9.6-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "org.withouthat.acalendar"
     },
     {
       "id": "accuweather",
@@ -124,7 +127,8 @@
           "size": 18970684,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/accuweather-rushiranpise-v21.1.15-3-rc-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "com.accuweather.android"
     },
     {
       "id": "adguard",
@@ -155,7 +159,8 @@
           "size": 35845288,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/adguard-rushiranpise-nightly-v4.14.68-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "com.adguard.android"
     },
     {
       "id": "adobeacrobat",
@@ -179,7 +184,8 @@
           "size": 154413847,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/adobe-acrobat-hooman-v26.7.1.47181-arm64-v8a.apk"
         }
-      ]
+      ],
+      "packageName": "com.adobe.reader"
     },
     {
       "id": "adobelightroom",
@@ -203,7 +209,8 @@
           "size": 244406841,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/adobe-lightroom-hoodles-v11.5.31-arm64-v8a.apk"
         }
-      ]
+      ],
+      "packageName": "com.adobe.lrmobile"
     },
     {
       "id": "adobescan",
@@ -227,7 +234,8 @@
           "size": 171142588,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/adobe-scan-rushiranpise-v26.08.01-arm64-v8a.apk"
         }
-      ]
+      ],
+      "packageName": "com.adobe.scan.android"
     },
     {
       "id": "advanceddownloadmanager",
@@ -253,7 +261,8 @@
           "size": 58784507,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/advanced-download-manager-oyasumi-v14.0.39-all.apk"
         }
-      ]
+      ],
+      "packageName": "com.dv.adm"
     },
     {
       "id": "albosaveorganize",
@@ -280,7 +289,8 @@
           "size": 184743595,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/260687/albo-save-organize-hxreborn-v1.28.2-arm64-v8a.apk"
         }
-      ]
+      ],
+      "packageName": "com.thesortdapp.sortd"
     },
     {
       "id": "aliexpress",
@@ -323,7 +333,8 @@
           "size": 96347796,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/260721/aliexpress-hxreborn-v8.180.1-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "com.alibaba.aliexpresshd"
     },
     {
       "id": "amazonindia",
@@ -361,7 +372,8 @@
           "size": 165111544,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/amazon-india-rushiranpise-v32.19.0.300-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "in.amazon.mShop.android.shopping"
     },
     {
       "id": "amazonshopping",
@@ -399,7 +411,8 @@
           "size": 151282126,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/amazon-shopping-rushiranpise-v32.19.0.100-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "com.amazon.mShop.android.shopping"
     },
     {
       "id": "appsales",
@@ -430,7 +443,8 @@
           "size": 11577575,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/appsales-entree3k-v12.3-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "net.tsapps.appsales"
     },
     {
       "id": "at4klauncher",
@@ -454,7 +468,8 @@
           "size": 3094133,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/at4k-launcher-hooman-android-tv-v0.99-all.apk"
         }
-      ]
+      ],
+      "packageName": "com.overdevs.at4k"
     },
     {
       "id": "athan",
@@ -483,7 +498,8 @@
           "size": 48933846,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/260721/athan-hxreborn-v11.0.9-all.apk"
         }
-      ]
+      ],
+      "packageName": "com.athan"
     },
     {
       "id": "atvtools",
@@ -514,7 +530,8 @@
           "size": 22274808,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/260672/atvtools-hxreborn-v1.3.2-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "dev.vodik7.atvtools"
     },
     {
       "id": "automate",
@@ -545,7 +562,8 @@
           "size": 8873459,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/260633/automate-bholeykabhakt-v1.54.0-play-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "com.llamalab.automate"
     },
     {
       "id": "autosync",
@@ -569,7 +587,8 @@
           "size": 41940012,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/260650/autosync-bholeykabhakt-v7.8.3-arm64-v8a.apk"
         }
-      ]
+      ],
+      "packageName": "com.ttxapps.autosync"
     },
     {
       "id": "backdrops",
@@ -600,7 +619,8 @@
           "size": 28227777,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/260650/backdrops-bholeykabhakt-v6.6-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "com.backdrops.wallpapers"
     },
     {
       "id": "batteryguru",
@@ -631,7 +651,8 @@
           "size": 11306052,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/battery-guru-hooman-v2.5.0.6-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "com.paget96.batteryguru"
     },
     {
       "id": "betamaniac",
@@ -662,7 +683,8 @@
           "size": 5522781,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/beta-maniac-rushiranpise-v0.11.0-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "it.mirko.beta"
     },
     {
       "id": "blockblast",
@@ -700,7 +722,8 @@
           "size": 243417792,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/260668/block-blast-imnoammm-v11.0.8-all.apk"
         }
-      ]
+      ],
+      "packageName": "com.block.juggle"
     },
     {
       "id": "bluetoothkeyboardmouse",
@@ -731,7 +754,8 @@
           "size": 7456276,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/bluetooth-keyboard-mouse-rushiranpise-v6.23.1-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "io.appground.blek"
     },
     {
       "id": "boostforreddit",
@@ -798,7 +822,8 @@
           "size": 14533634,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/260665/boost-for-reddit-wchill-v1.14.4-all.apk"
         }
-      ]
+      ],
+      "packageName": "com.rubenmayayo.reddit"
     },
     {
       "id": "bravebrowser",
@@ -839,7 +864,8 @@
           "size": 225852921,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/brave-browser-kveld9-v1.99.57-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "com.brave.browser"
     },
     {
       "id": "byair",
@@ -871,7 +897,8 @@
           "size": 59069601,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/260656/byair-franticg33k-v2.42.0-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "com.byairapp.android"
     },
     {
       "id": "calm",
@@ -902,7 +929,8 @@
           "size": 81851222,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/calm-rushiranpise-v6.102-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "com.calm.android"
     },
     {
       "id": "caloriecounter",
@@ -935,7 +963,8 @@
           "size": 83407078,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/260722/calorie-counter-kondratjev-v11.11.0.1-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "com.fatsecret.android"
     },
     {
       "id": "camscanner",
@@ -967,7 +996,8 @@
           "size": 182667792,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/camscanner-hoodles-v7.20.0.2606230000-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "com.intsig.camscanner"
     },
     {
       "id": "chesscom",
@@ -1021,7 +1051,8 @@
           "size": 138859492,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/260682/chess-com-prathxm-v4.10.29-googleplay-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "com.chess"
     },
     {
       "id": "citymapper",
@@ -1052,7 +1083,8 @@
           "size": 42200194,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/citymapper-rushiranpise-v11.60-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "com.citymapper.app.release"
     },
     {
       "id": "cloudflarewarp",
@@ -1084,7 +1116,8 @@
           "size": 36716785,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/cloudflare-warp-rushiranpise-v6.38.11-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "com.cloudflare.onedotonedotonedotone"
     },
     {
       "id": "cricbuzz",
@@ -1116,7 +1149,8 @@
           "size": 34351118,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/cricbuzz-paresh-v16.02.05-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "com.cricbuzz.android"
     },
     {
       "id": "discord",
@@ -1217,7 +1251,8 @@
           "size": 260591734,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/discord-venus-v351.11-Stable-all.apk"
         }
-      ]
+      ],
+      "packageName": "com.discord"
     },
     {
       "id": "disney",
@@ -1241,7 +1276,8 @@
           "size": 44991228,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/260654/disney-ajstrick81-android-tv-v26.16.0%2Brc2-2026.09.08-all.apk"
         }
-      ]
+      ],
+      "packageName": "com.disney.disneyplus"
     },
     {
       "id": "duolingo",
@@ -1272,7 +1308,8 @@
           "size": 143015522,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/duolingo-hoodles-v6.98.4-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "com.duolingo"
     },
     {
       "id": "eyecon",
@@ -1303,7 +1340,8 @@
           "size": 59164580,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/eyecon-paresh-v4.2026.04.05.1300-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "com.eyecon.global"
     },
     {
       "id": "fdroid",
@@ -1334,7 +1372,8 @@
           "size": 13122391,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/f-droid-patchweaver-v1.23.2-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "org.fdroid.fdroid"
     },
     {
       "id": "facebook",
@@ -1492,7 +1531,8 @@
           "size": 161580850,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/260689/facebook-hushfacebook-v589.0.0.103.55-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "com.facebook.katana"
     },
     {
       "id": "fairemail",
@@ -1523,7 +1563,8 @@
           "size": 27067316,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/260673/fairemail-heval99-v1.2343-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "eu.faircode.email"
     },
     {
       "id": "fing",
@@ -1554,7 +1595,8 @@
           "size": 38072909,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/fing-paresh-v12.12.0-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "com.overlook.android.fing"
     },
     {
       "id": "firsty",
@@ -1578,7 +1620,8 @@
           "size": 152235242,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/260654/firsty-trimpsuz-v1.8.23-all.apk"
         }
-      ]
+      ],
+      "packageName": "com.firsty.app"
     },
     {
       "id": "flipkart",
@@ -1609,7 +1652,8 @@
           "size": 42320301,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/flipkart-debakarr-v9.15-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "com.flipkart.android"
     },
     {
       "id": "foldersync",
@@ -1640,7 +1684,8 @@
           "size": 37342346,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/foldersync-hooman-v4.12.0-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "dk.tacit.android.foldersync.lite"
     },
     {
       "id": "github",
@@ -1671,7 +1716,8 @@
           "size": 20301368,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/github-hoodles-v1.271.1-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "com.github.android"
     },
     {
       "id": "gmail",
@@ -1702,7 +1748,8 @@
           "size": 162142888,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/260652/gmail-bearinmindcat-v2026.11.02.1012472355.Release-all.apk"
         }
-      ]
+      ],
+      "packageName": "com.google.android.gm"
     },
     {
       "id": "goodreads",
@@ -1733,7 +1780,8 @@
           "size": 39558906,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/goodreads-hoodles-v2.75.0Build3-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "com.goodreads"
     },
     {
       "id": "googlekeyboard",
@@ -1801,7 +1849,8 @@
           "size": 136284670,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/260723/google-keyboard-jasonwu1994-v18.8.3.1022711984-release-arm64-v8a-arm64-v8a.apk"
         }
-      ]
+      ],
+      "packageName": "com.google.android.inputmethod.latin"
     },
     {
       "id": "googlemaps",
@@ -1862,7 +1911,8 @@
           "size": 97183451,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/260652/google-maps-bearinmindcat-v26.44.06.1006895251-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "com.google.android.apps.maps"
     },
     {
       "id": "googlenews",
@@ -1894,7 +1944,8 @@
           "size": 19199525,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/google-news-docbt-v5.163.0.947799485-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "com.google.android.apps.magazines.morphe"
     },
     {
       "id": "googlephone",
@@ -1918,7 +1969,8 @@
           "size": 64150581,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/260708/google-phone-balu100-v248.0.1022333004-arm64-v8a.apk"
         }
-      ]
+      ],
+      "packageName": "com.google.android.dialer.morphe"
     },
     {
       "id": "googlephotos",
@@ -1954,7 +2006,8 @@
           "size": 91169361,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/google-photos-rushiranpise-v7.98.0.1001971222-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "app.morphe.android.apps.photos"
     },
     {
       "id": "googlerecorder",
@@ -1978,7 +2031,8 @@
           "size": 61494623,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/google-recorder-devanced-v4.2.20260823.992025916-arm64-v8a.apk"
         }
-      ]
+      ],
+      "packageName": "com.google.android.apps.recorder"
     },
     {
       "id": "hbomax",
@@ -2003,7 +2057,8 @@
           "size": 88341502,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/260715/hbo-max-ajstrick81-android-tv-v7.9.0.61-all.apk"
         }
-      ]
+      ],
+      "packageName": "com.wbd.hbomax"
     },
     {
       "id": "hellochinese",
@@ -2027,7 +2082,8 @@
           "size": 55477084,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/hellochinese-hoodles-v7.11.0-arm64-v8a.apk"
         }
-      ]
+      ],
+      "packageName": "com.hellochinese"
     },
     {
       "id": "hermit",
@@ -2058,7 +2114,8 @@
           "size": 5368831,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/hermit-lain-v31.6.1-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "com.chimbori.hermitcrab"
     },
     {
       "id": "holavpn",
@@ -2082,7 +2139,8 @@
           "size": 22969628,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/hola-vpn-rushiranpise-vAARCH64_1.248.400-arm64-v8a.apk"
         }
-      ]
+      ],
+      "packageName": "org.hola.play"
     },
     {
       "id": "ibispaintx",
@@ -2106,7 +2164,8 @@
           "size": 76244216,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/ibis-paint-x-hoodles-v14.1.0-arm64-v8a.apk"
         }
-      ]
+      ],
+      "packageName": "jp.ne.ibis.ibispaintx.app"
     },
     {
       "id": "iconpacker",
@@ -2137,7 +2196,8 @@
           "size": 16036295,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/icon-packer-hoodles-v1.21.0-release-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "cn.ommiao.iconpacker"
     },
     {
       "id": "ilovepdf",
@@ -2162,7 +2222,8 @@
           "size": 234026943,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/260687/ilovepdf-hxreborn-v4.3.0-all.apk"
         }
-      ]
+      ],
+      "packageName": "com.ilovepdf.www"
     },
     {
       "id": "imdb",
@@ -2186,7 +2247,8 @@
           "size": 54041302,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/imdb-adobo-v9.3.7.109370600-all.apk"
         }
-      ]
+      ],
+      "packageName": "com.imdb.mobile"
     },
     {
       "id": "inshorts",
@@ -2218,7 +2280,8 @@
           "size": 41851398,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/260633/inshorts-bholeykabhakt-v6.13.04-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "com.nis.app"
     },
     {
       "id": "inshot",
@@ -2249,7 +2312,8 @@
           "size": 67646011,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/inshot-hooman-v2.214.1539-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "com.camerasideas.instashot"
     },
     {
       "id": "instagram",
@@ -2494,7 +2558,8 @@
           "size": 189626649,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/260689/instagram-hushgram-v457.0.0.55.73-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "com.instagram.android.hush"
     },
     {
       "id": "internetspeedmeterlite",
@@ -2520,7 +2585,8 @@
           "size": 12659262,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/260666/internet-speed-meter-lite-hxreborn-v1.7.0-lite-all.apk"
         }
-      ]
+      ],
+      "packageName": "com.internet.speed.meter.lite"
     },
     {
       "id": "jiohotstar",
@@ -2550,7 +2616,8 @@
           "size": 104061684,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/jiohotstar-paresh-v26.04.27.10-all.apk"
         }
-      ]
+      ],
+      "packageName": "in.startv.hotstar"
     },
     {
       "id": "kick",
@@ -2619,7 +2686,8 @@
           "size": 100262938,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/260722/kick-lurk-v40.35.9-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "com.kick.mobile"
     },
     {
       "id": "kinestop",
@@ -2650,7 +2718,8 @@
           "size": 8240890,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/kinestop-shaunthesheep-v5.1-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "com.urbandroid.kinestop"
     },
     {
       "id": "komoot",
@@ -2681,7 +2750,8 @@
           "size": 83372612,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/komoot-brosssh-v2026.26.7-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "de.komoot.android"
     },
     {
       "id": "letterboxd",
@@ -2723,7 +2793,8 @@
           "size": 107540907,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/letterboxd-mvaishak-v3.6.9-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "com.letterboxd.letterboxd"
     },
     {
       "id": "linkedin",
@@ -2773,7 +2844,8 @@
           "size": 99389277,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/260687/linkedin-lokesh-v4.1.1280-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "com.linkedin.android"
     },
     {
       "id": "luminawallpapers",
@@ -2804,7 +2876,8 @@
           "size": 10281828,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/lumina-wallpapers-paresh-v1.0.2.4-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "com.lumina.wallpapers"
     },
     {
       "id": "macrodroid",
@@ -2835,7 +2908,8 @@
           "size": 96166868,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/macrodroid-rushiranpise-v5.66.9-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "com.arlosoft.macrodroid"
     },
     {
       "id": "medium",
@@ -2866,7 +2940,8 @@
           "size": 26597871,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/medium-bufferk-v4.5.1784910928-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "com.medium.reader"
     },
     {
       "id": "meesho",
@@ -2897,7 +2972,8 @@
           "size": 34978706,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/meesho-debakarr-v29.6-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "com.meesho.supply"
     },
     {
       "id": "merriamwebsterdictionary",
@@ -2928,7 +3004,8 @@
           "size": 138830741,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/merriam-webster-dictionary-hoodles-v5.6.2-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "com.merriamwebster"
     },
     {
       "id": "messenger",
@@ -2966,7 +3043,8 @@
           "size": 93084818,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/messenger-rushiranpise-v576.0.0.47.92-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "app.morphe.messenger.orca"
     },
     {
       "id": "microsoftedge",
@@ -2999,7 +3077,8 @@
           "size": 242158719,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/microsoft-edge-quantavil-v157.0.4341.53-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "com.microsoft.emmx"
     },
     {
       "id": "microsoftlens",
@@ -3031,7 +3110,8 @@
           "size": 66351707,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/microsoft-lens-devanced-v16.0.19628.20008-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "com.microsoft.office.officelens"
     },
     {
       "id": "microsoftswiftkey",
@@ -3063,7 +3143,8 @@
           "size": 190793560,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/microsoft-swiftkey-hooman-v9.13.13.5-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "com.touchtype.swiftkey"
     },
     {
       "id": "microsoftword",
@@ -3094,7 +3175,8 @@
           "size": 216490487,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/microsoft-word-rushiranpise-v16.0.20228.20090-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "com.microsoft.office.word"
     },
     {
       "id": "moneymanager",
@@ -3125,7 +3207,8 @@
           "size": 25007638,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/money-manager-hooman-v4.11.1GF-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "com.realbyteapps.moneymanagerfree"
     },
     {
       "id": "moonreader",
@@ -3151,7 +3234,8 @@
           "size": 41625132,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/260666/moon-reader-hxreborn-v10.8-all.apk"
         }
-      ]
+      ],
+      "packageName": "com.flyersoft.moonreader"
     },
     {
       "id": "musicolet",
@@ -3175,7 +3259,8 @@
           "size": 29620830,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/260662/musicolet-hxreborn-v6.14.1build540-all.apk"
         }
-      ]
+      ],
+      "packageName": "in.krosbits.musicolet"
     },
     {
       "id": "musicoletcastplugin",
@@ -3199,7 +3284,8 @@
           "size": 104398,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/260662/musicolet-cast-plugin-hxreborn-v1.9-all.apk"
         }
-      ]
+      ],
+      "packageName": "in.krosbits.castplugin"
     },
     {
       "id": "myexpenses",
@@ -3230,7 +3316,8 @@
           "size": 28910791,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/my-expenses-hoodles-v4.1.1.2-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "org.totschnig.myexpenses"
     },
     {
       "id": "myfitnesspal",
@@ -3261,7 +3348,8 @@
           "size": 52134059,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/myfitnesspal-hoodles-v26.31.0-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "com.myfitnesspal.android"
     },
     {
       "id": "netflix",
@@ -3288,7 +3376,8 @@
           "size": 108751538,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/260721/netflix-ajstrick81-android-tv-v13.0.1build25028-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "com.netflix.ninja.clone"
     },
     {
       "id": "niagaralauncher",
@@ -3319,7 +3408,8 @@
           "size": 15696597,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/niagara-launcher-entree3k-v1.16.7-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "bitpit.launcher"
     },
     {
       "id": "ninjavpn",
@@ -3343,7 +3433,8 @@
           "size": 40360905,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/ninja-vpn-rushiranpise-v1.4.7-arm64-v8a.apk"
         }
-      ]
+      ],
+      "packageName": "app.ninjavpn.android"
     },
     {
       "id": "novalauncher",
@@ -3374,7 +3465,8 @@
           "size": 34414943,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/nova-launcher-hoodles-v88600-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "com.teslacoilsw.launcher"
     },
     {
       "id": "nuvio",
@@ -3408,7 +3500,8 @@
           "size": 56420413,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/260659/nuvio-liongalahad-android-tv-v1.1.1-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "com.nuvio.morphe"
     },
     {
       "id": "offlinegames",
@@ -3435,7 +3528,8 @@
           "size": 157328774,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/offline-games-ggyasin-v3.15.3-arm64-v8a.apk"
         }
-      ]
+      ],
+      "packageName": "com.JindoBlu.OfflineGames"
     },
     {
       "id": "pandora",
@@ -3467,7 +3561,8 @@
           "size": 62034426,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/pandora-hoodles-v2609.2-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "com.pandora.android"
     },
     {
       "id": "peacock",
@@ -3492,7 +3587,8 @@
           "size": 9252816,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/260715/peacock-ajstrick81-android-tv-v7.10.102-all.apk"
         }
-      ]
+      ],
+      "packageName": "com.peacocktv.peacockandroid"
     },
     {
       "id": "photomath",
@@ -3525,7 +3621,8 @@
           "size": 15032954,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/photomath-devanced-v8.48.0-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "com.microblink.photomath"
     },
     {
       "id": "picsart",
@@ -3551,7 +3648,8 @@
           "size": 90193001,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/picsart-rushiranpise-v30.7.8-all.apk"
         }
-      ]
+      ],
+      "packageName": "com.picsart.studio"
     },
     {
       "id": "pinterest",
@@ -3632,7 +3730,8 @@
           "size": 80856386,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/260690/pinterest-hushpinterest-v14.46.0-arm64-v8a.apk"
         }
-      ]
+      ],
+      "packageName": "com.pinterest"
     },
     {
       "id": "pixiv",
@@ -3669,7 +3768,8 @@
           "size": 32263451,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/pixiv-fripe070-v6.196.0-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "jp.pxv.android"
     },
     {
       "id": "plusmessenger",
@@ -3710,7 +3810,8 @@
           "size": 67955589,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/plus-messenger-paresh-v12.9.2.0-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "org.telegram.plus"
     },
     {
       "id": "plutotv",
@@ -3736,7 +3837,8 @@
           "size": 34842242,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/260715/plutotv-ajstrick81-android-tv-v5.66.0-leanback-all.apk"
         }
-      ]
+      ],
+      "packageName": "tv.pluto.android"
     },
     {
       "id": "pocketcasts",
@@ -3767,7 +3869,8 @@
           "size": 34554283,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/pocket-casts-rushiranpise-v8.16-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "au.com.shiftyjelly.pocketcasts"
     },
     {
       "id": "pocketwhip",
@@ -3799,7 +3902,8 @@
           "size": 66046643,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/260650/pocket-whip-hxreborn-v2.3-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "com.greenstone.pocketwhip"
     },
     {
       "id": "podcastaddict",
@@ -3830,7 +3934,8 @@
           "size": 21575418,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/podcast-addict-hoodles-v2026.10.1-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "com.bambuna.podcastaddict"
     },
     {
       "id": "poweramp",
@@ -3854,7 +3959,8 @@
           "size": 25501499,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/poweramp-hooman-vbuild-1025-bundle-play-all.apk"
         }
-      ]
+      ],
+      "packageName": "com.maxmpz.audioplayer"
     },
     {
       "id": "primevideo",
@@ -3887,7 +3993,8 @@
           "size": 61289313,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/prime-video-hoodles-v3.0.470.1047-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "com.amazon.avod.thirdpartyclient"
     },
     {
       "id": "projectivylauncher",
@@ -3912,7 +4019,8 @@
           "size": 10585267,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/260702/projectivy-launcher-hyzor-android-tv-v4.74-all.apk"
         }
-      ]
+      ],
+      "packageName": "com.spocky.projengmenu"
     },
     {
       "id": "protonlumo",
@@ -3940,7 +4048,8 @@
           "size": 141153815,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/260672/proton-lumo-hxreborn-v2.2.0-nogms-all.apk"
         }
-      ]
+      ],
+      "packageName": "me.proton.android.lumo"
     },
     {
       "id": "protonmail",
@@ -3972,7 +4081,8 @@
           "size": 48893250,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/proton-mail-rushiranpise-v7.11.4-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "ch.protonmail.android"
     },
     {
       "id": "protonpass",
@@ -4013,7 +4123,8 @@
           "size": 55068009,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/260721/proton-pass-hxreborn-v1.43.0-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "proton.android.pass"
     },
     {
       "id": "protonvpn",
@@ -4058,7 +4169,8 @@
           "size": 30690044,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/260721/proton-vpn-hxreborn-v5.22.3.0-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "ch.protonvpn.android"
     },
     {
       "id": "quranify",
@@ -4082,7 +4194,8 @@
           "size": 219232345,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/260666/quranify-hxreborn-v2.4.1-arm64-v8a.apk"
         }
-      ]
+      ],
+      "packageName": "com.mchutov.Quranify"
     },
     {
       "id": "rar",
@@ -4113,7 +4226,8 @@
           "size": 5136181,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/rar-rushiranpise-v7.23.build134-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "com.rarlab.rar"
     },
     {
       "id": "readera",
@@ -4163,7 +4277,8 @@
           "size": 13758095,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/260721/readera-hxreborn-v26.11.06%2B2360-all.apk"
         }
-      ]
+      ],
+      "packageName": "org.readera"
     },
     {
       "id": "reddit",
@@ -4275,7 +4390,8 @@
           "size": 90160618,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/260673/reddit-morphe-v2026.40.0-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "com.reddit.frontpage"
     },
     {
       "id": "remoteforandroidtv",
@@ -4299,7 +4415,8 @@
           "size": 65675171,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/260658/remote-for-android-tv-xbadfellax-v6.1.0-all.apk"
         }
-      ]
+      ],
+      "packageName": "tech.simha.androidtvremote"
     },
     {
       "id": "ridmikkeyboard",
@@ -4323,7 +4440,8 @@
           "size": 38484258,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/260721/ridmik-keyboard-hxreborn-v21.1.0-all.apk"
         }
-      ]
+      ],
+      "packageName": "ridmik.keyboard"
     },
     {
       "id": "rikardonemlopot",
@@ -4351,7 +4469,8 @@
           "size": 23285304,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/rikardo-nemlopot-smart123s-v2.077-all.apk"
         }
-      ]
+      ],
+      "packageName": "ricardonemlopot.nemlopot"
     },
     {
       "id": "rumble",
@@ -4424,7 +4543,8 @@
           "size": 23772298,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/260722/rumble-lurk-v3.25.0-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "com.rumble.battles"
     },
     {
       "id": "samsungbrowser",
@@ -4463,7 +4583,8 @@
           "size": 270694131,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/260715/samsung-browser-sbrowserx-v31.0.2.41-arm64-v8a.apk"
         }
-      ]
+      ],
+      "packageName": "sbrowserx.com.sec.android.app.sbrowser"
     },
     {
       "id": "sdmaid2se",
@@ -4494,7 +4615,8 @@
           "size": 8930646,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/sd-maid-2-se-paresh-v1.7.3-rc0-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "eu.darken.sdmse"
     },
     {
       "id": "sendfilestotv",
@@ -4525,7 +4647,8 @@
           "size": 11704163,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/send-files-to-tv-rushiranpise-v1.4.22-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "com.yablio.sendfilestotv"
     },
     {
       "id": "showly",
@@ -4558,7 +4681,8 @@
           "size": 7787736,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/260721/showly-hxreborn-v3.73.0-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "com.michaldrabik.showly2"
     },
     {
       "id": "smartlauncher6",
@@ -4589,7 +4713,8 @@
           "size": 19250709,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/smart-launcher-6-hoodles-v6.6build020-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "ginlemon.flowerfree"
     },
     {
       "id": "sofascore",
@@ -4633,7 +4758,8 @@
           "size": 75347328,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/260673/sofascore-heval99-v26.11.23-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "com.sofascore.results"
     },
     {
       "id": "solidexplorer",
@@ -4664,7 +4790,8 @@
           "size": 23982461,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/solid-explorer-hoodles-v3.6.1-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "pl.solidexplorer2"
     },
     {
       "id": "sonymusic",
@@ -4688,7 +4815,8 @@
           "size": 12823861,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/260626/sony-music-bearinmindcat-v9.4.16.A.1.17-all.apk"
         }
-      ]
+      ],
+      "packageName": "com.sonyericsson.music"
     },
     {
       "id": "soundcloud",
@@ -4721,7 +4849,8 @@
           "size": 53078052,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/soundcloud-hoodles-v2026.08.26-release-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "com.soundcloud.android"
     },
     {
       "id": "speedtest",
@@ -4753,7 +4882,8 @@
           "size": 28668442,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/260633/speedtest-bholeykabhakt-v7.1.4-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "org.zwanoo.android.speedtest"
     },
     {
       "id": "spotify",
@@ -4790,7 +4920,8 @@
           "size": 101192863,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/260696/spotify-spicetify-v9.2.4.2644-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "com.spotify.music"
     },
     {
       "id": "strava",
@@ -4830,7 +4961,8 @@
           "size": 133233575,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/strava-devanced-v477.14-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "com.strava"
     },
     {
       "id": "swampattack",
@@ -4856,7 +4988,8 @@
           "size": 173774822,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/260717/swamp-attack-byehi98-v4.9.2.0-all.apk"
         }
-      ]
+      ],
+      "packageName": "com.outfit7.movingeye.swampattack"
     },
     {
       "id": "swampattack2",
@@ -4882,7 +5015,8 @@
           "size": 231604964,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/260717/swamp-attack-2-byehi98-v1.5.3-all.apk"
         }
-      ]
+      ],
+      "packageName": "com.hyperdotstudios.swampattack2"
     },
     {
       "id": "swiftbackup",
@@ -4918,7 +5052,8 @@
           "size": 11912000,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/260626/swift-backup-byehi98-v5.1.1-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "org.swiftapps.swiftbackup"
     },
     {
       "id": "symfonium",
@@ -4949,7 +5084,8 @@
           "size": 16645071,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/symfonium-binarymend-v14.0.0-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "app.symfonik.music.player"
     },
     {
       "id": "tasker",
@@ -4974,7 +5110,8 @@
           "size": 49772784,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/260635/tasker-kinoosaki-v6.7.8-all.apk"
         }
-      ]
+      ],
+      "packageName": "net.dinglisch.android.taskerm"
     },
     {
       "id": "telegram",
@@ -5018,7 +5155,8 @@
           "size": 61986417,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/telegram-rushiranpise-google-play-v12.10.1-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "org.telegram.messenger"
     },
     {
       "id": "terabox",
@@ -5061,7 +5199,8 @@
           "size": 169913671,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/260721/terabox-hxreborn-v4.30.0-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "com.dubox.drive"
     },
     {
       "id": "termius",
@@ -5092,7 +5231,8 @@
           "size": 55105566,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/termius-rushiranpise-v7.11.2-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "com.server.auditor.ssh.client"
     },
     {
       "id": "theweatherchannel",
@@ -5123,7 +5263,8 @@
           "size": 135560633,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/the-weather-channel-rushiranpise-v16.26.0-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "com.weather.Weather"
     },
     {
       "id": "threads",
@@ -5180,7 +5321,8 @@
           "size": 171627774,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/260687/threads-hushthreads-v457.0.0.57.74-arm64-v8a.apk"
         }
-      ]
+      ],
+      "packageName": "com.instagram.barcelona.hushthreads"
     },
     {
       "id": "ticktick",
@@ -5213,7 +5355,8 @@
           "size": 61921919,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/ticktick-paresh-v8.2.4.0-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "com.ticktick.task"
     },
     {
       "id": "tiktok",
@@ -5402,7 +5545,8 @@
           "size": 363783578,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/260685/tiktok-hushfeed-v48.1.3-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "com.zhiliaoapp.musically"
     },
     {
       "id": "tiktoklite",
@@ -5434,7 +5578,8 @@
           "size": 290586782,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/tiktok-lite-kurageno8156-v43.5.3-all.apk"
         }
-      ]
+      ],
+      "packageName": "com.ss.android.ugc.tiktok.lite"
     },
     {
       "id": "titaniumbrowser",
@@ -5466,7 +5611,8 @@
           "size": 38610720,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/titanium-browser-dh6k-v155.0.8059.79-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "io.github.jqssun.helium"
     },
     {
       "id": "todoist",
@@ -5498,7 +5644,8 @@
           "size": 32052576,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/todoist-hooman-v12190-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "com.todoist"
     },
     {
       "id": "trakttv",
@@ -5529,7 +5676,8 @@
           "size": 13481205,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/260679/trakt-tv-imxeren-v3.19.0-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "tv.trakt.trakt"
     },
     {
       "id": "truecaller",
@@ -5569,7 +5717,8 @@
           "size": 111326911,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/truecaller-paresh-v26.10.6-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "com.truecaller"
     },
     {
       "id": "tubi",
@@ -5593,7 +5742,8 @@
           "size": 63236559,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/260654/tubi-ajstrick81-android-tv-v10.40.5000-all.apk"
         }
-      ]
+      ],
+      "packageName": "com.tubitv"
     },
     {
       "id": "tumblr",
@@ -5631,7 +5781,8 @@
           "size": 41219283,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/tumblr-hooman-v45.8.0.110-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "com.tumblr"
     },
     {
       "id": "twitch",
@@ -5716,7 +5867,8 @@
           "size": 158995149,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/260722/twitch-lurk-v32.4.0-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "tv.twitch.android.app"
     },
     {
       "id": "twitter",
@@ -5820,7 +5972,8 @@
           "size": 177704368,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/260689/twitter-piko-v12.19.1-release.0-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "com.twitter.android"
     },
     {
       "id": "unifiedremote",
@@ -5844,7 +5997,8 @@
           "size": 8276533,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/260662/unified-remote-mwbra130-v3.25.1-all.apk"
         }
-      ]
+      ],
+      "packageName": "com.Relmtech.Remote"
     },
     {
       "id": "ventusky",
@@ -5875,7 +6029,8 @@
           "size": 40763937,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/ventusky-hoodles-v53.1-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "cz.ackee.ventusky"
     },
     {
       "id": "viber",
@@ -5906,7 +6061,8 @@
           "size": 118906966,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/viber-devanced-v26.1.2.0-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "com.viber.voip"
     },
     {
       "id": "vix",
@@ -5931,7 +6087,8 @@
           "size": 51012252,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/260715/vix-ajstrick81-android-tv-v4.52.0_tv-all.apk"
         }
-      ]
+      ],
+      "packageName": "com.univision.prendetv"
     },
     {
       "id": "vpnify",
@@ -5962,7 +6119,8 @@
           "size": 27773540,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/260650/vpnify-bholeykabhakt-v2.2.9-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "com.vpn.free.hotspot.secure.vpnify"
     },
     {
       "id": "wallcraft",
@@ -5993,7 +6151,8 @@
           "size": 84781547,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/wallcraft-hoodles-v3.61.01-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "com.wallpaperscraft.wallpaper"
     },
     {
       "id": "waze",
@@ -6044,7 +6203,8 @@
           "size": 233442684,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/260652/waze-bearinmindcat-v5.27.5.0-all.apk"
         }
-      ]
+      ],
+      "packageName": "com.waze"
     },
     {
       "id": "webvideocast",
@@ -6072,7 +6232,8 @@
           "size": 95464525,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/web-video-cast-mwbra130-v6.1.0-all.apk"
         }
-      ]
+      ],
+      "packageName": "com.instantbits.cast.webvideo"
     },
     {
       "id": "whatsapp",
@@ -6111,7 +6272,8 @@
           "size": 120610791,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/260669/whatsapp-mightymich-v2.26.47.82-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "com.whatsapp"
     },
     {
       "id": "windscribevpn",
@@ -6135,7 +6297,8 @@
           "size": 57772793,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/windscribe-vpn-rushiranpise-v4.3.2360-all.apk"
         }
-      ]
+      ],
+      "packageName": "com.windscribe.vpn"
     },
     {
       "id": "wpsoffice",
@@ -6166,7 +6329,8 @@
           "size": 202295304,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/wps-office-hoodles-v18.24-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "cn.wps.moffice_eng"
     },
     {
       "id": "xplorefilemanager",
@@ -6190,7 +6354,8 @@
           "size": 14572233,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/260687/x-plore-file-manager-hxreborn-v4.54.00-all.apk"
         }
-      ]
+      ],
+      "packageName": "com.lonelycatgames.Xplore"
     },
     {
       "id": "xiaomirecorder",
@@ -6214,7 +6379,8 @@
           "size": 23968742,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/260626/xiaomi-recorder-bearinmindcat-v7.7.9-all.apk"
         }
-      ]
+      ],
+      "packageName": "com.android.soundrecorder"
     },
     {
       "id": "xiaomiscreenrecorder",
@@ -6238,7 +6404,8 @@
           "size": 5031860,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/xiaomi-screen-recorder-bearinmindcat-v4.16.2.9.1-arm64-v8a.apk"
         }
-      ]
+      ],
+      "packageName": "com.miui.screenrecorder"
     },
     {
       "id": "xodo",
@@ -6269,7 +6436,8 @@
           "size": 86489153,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/xodo-hoodles-v11.2.0-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "com.xodo.pdf.reader"
     },
     {
       "id": "xrecorder",
@@ -6300,7 +6468,8 @@
           "size": 23829157,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/xrecorder-hoodles-v2.5.1.1-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "videoeditor.videorecorder.screenrecorder"
     },
     {
       "id": "youtube",
@@ -6454,7 +6623,8 @@
           "size": 146107130,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/260700/youtube-morphe-v21.35.448-all.apk"
         }
-      ]
+      ],
+      "packageName": "app.morphe.android.youtube"
     },
     {
       "id": "youtubemusic",
@@ -6548,7 +6718,8 @@
           "size": 64717319,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/260673/youtube-music-morphe-v9.35.54-arm-v7a.apk"
         }
-      ]
+      ],
+      "packageName": "app.morphe.android.apps.youtube.music"
     },
     {
       "id": "yukafoodcosmeticscanner",
@@ -6573,7 +6744,8 @@
           "size": 124388457,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/260662/yuka-food-cosmetic-scanner-hxreborn-v5.9.1-all.apk"
         }
-      ]
+      ],
+      "packageName": "io.yuka.android"
     },
     {
       "id": "zalo",
@@ -6624,7 +6796,8 @@
           "size": 83381739,
           "downloadUrl": "https://github.com/nullcpy/rvb/releases/download/stable/zalo-zeldrisho-v26.11.01-all.apk"
         }
-      ]
+      ],
+      "packageName": "com.zing.zalo"
     }
   ]
 }

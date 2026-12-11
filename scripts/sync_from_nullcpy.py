@@ -307,7 +307,15 @@ def sync_from_nullcpy(url=NULLCPY_DATA_URL):
         rel_url = best_build.get('releaseUrl') or 'https://github.com/nullcpy/rvb/releases'
         pub_at = best_build.get('publishedAt') or a.get('latestPublishedAt') or datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
 
-        converted.append({
+        pkg_name = ''
+        for v in (pref_brand.get('variants') or []):
+            if (v.get('variant') or None) == (best_build.get('variant') or None) and v.get('packageName'):
+                pkg_name = v['packageName']
+                break
+        if not pkg_name:
+            pkg_name = best_build.get('packageName') or ((pref_brand.get('variants') or [{}])[0].get('packageName') or '')
+
+        entry = {
             'id': app_key,
             'name': app_name,
             'category': guess_category(app_key, app_name),
@@ -320,7 +328,10 @@ def sync_from_nullcpy(url=NULLCPY_DATA_URL):
             'patchCount': len(patches),
             'patches': patches,
             'assets': assets,
-        })
+        }
+        if pkg_name:
+            entry['packageName'] = pkg_name
+        converted.append(entry)
 
     converted.sort(key=lambda item: item['name'].lower())
     synced_apps.extend(converted)

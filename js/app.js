@@ -58,6 +58,7 @@
         patchSearchInput: document.getElementById('patchSearchInput'),
         modalCloseBtn: document.getElementById('modalCloseBtn'),
         modalDirectDownloadBtn: document.getElementById('modalDirectDownloadBtn'),
+        modalObtainiumBtn: document.getElementById('modalObtainiumBtn'),
         copyPatchesBtn: document.getElementById('copyPatchesBtn'),
 
         // Obtainium Guide Modal
@@ -488,6 +489,7 @@
             const displayPatches = (app.patches || []).slice(0, 3);
             const remainingPatches = Math.max(0, (app.patchCount || app.patches.length) - displayPatches.length);
             const releasesUrl = getReleasesPageUrl(app);
+            const obtainiumUrl = generateObtainiumUrl(app, targetAsset);
 
             // Flagship card accent (MovieBox gets emerald accent line)
             const isFlagship = app.id === 'moviebox';
@@ -539,13 +541,22 @@
                                 <i class="fa-solid fa-download"></i>
                                 <span>Download Latest APK</span>
                             </a>
-                            <a href="${escapeHtml(releasesUrl)}" 
-                               class="btn-releases-ghost" 
-                               title="View previous releases and version history on GitHub"
-                               target="_blank" rel="noopener">
-                                <i class="fa-solid fa-clock-rotate-left"></i>
-                                <span>Previous Releases</span>
-                            </a>
+                            <div class="action-row-secondary">
+                                <a href="${escapeHtml(releasesUrl)}" 
+                                   class="btn-releases-ghost" 
+                                   title="View previous releases and version history on GitHub"
+                                   target="_blank" rel="noopener">
+                                    <i class="fa-solid fa-clock-rotate-left"></i>
+                                    <span>Releases</span>
+                                </a>
+                                <a href="${escapeHtml(obtainiumUrl)}" 
+                                   class="btn-obtainium-ghost" 
+                                   title="Add to Obtainium for automatic updates"
+                                   target="_blank" rel="noopener">
+                                    <i class="fa-solid fa-arrows-rotate"></i>
+                                    <span>Obtainium</span>
+                                </a>
+                            </div>
                         </div>
                         <div class="action-row-meta">
                             <button class="btn-text-patches" onclick="window.sdaStore.openPatchModal('${escapeHtml(app.id)}')">
@@ -629,8 +640,46 @@
      * Get Releases Index Page for an application
      */
     function getReleasesPageUrl(app) {
-        if (!app.releaseUrl) return 'https://github.com/sda-store/SDA-Store/releases';
+        if (!app.releaseUrl) return 'https://github.com/SDA-Store/sda-store.github.io/releases';
         return app.releaseUrl.replace(/\/(tag\/[^/?#]+|latest)[/?#]?.*$/, '');
+    }
+
+    /**
+     * Generate 1-Click Obtainium Deep Link Config URL
+     */
+    function generateObtainiumUrl(app, targetAsset) {
+        const dlUrl = targetAsset?.downloadUrl || '';
+        let repoUrl = 'https://github.com/SDA-Store/sda-store.github.io';
+        const ghMatch = dlUrl.match(/^https:\/\/github\.com\/([^/]+\/[^/]+)/i);
+        if (ghMatch) {
+            repoUrl = `https://github.com/${ghMatch[1]}`;
+        } else if (app.releaseUrl) {
+            repoUrl = app.releaseUrl.replace(/\/releases.*$/, '');
+        }
+
+        let filterRegex = `^${escapeRegex(app.id)}.*\\.apk$`;
+        if (dlUrl) {
+            const rawFilename = dlUrl.split('/').pop().split('?')[0];
+            const escaped = escapeRegex(rawFilename);
+            const wildcarded = escaped.replace(
+                /(-v?)(\d[\s\S]*?)(?=-(?:arm64-v8a|arm-v7a|armeabi-v7a|all|universal)\\\.apk$)/i,
+                '$1.*'
+            );
+            filterRegex = `^${wildcarded}$`;
+        }
+
+        const obtainiumConfig = {
+            id: app.packageName || app.id,
+            name: `${app.name} (${app.brand || 'SDA Store'})`,
+            url: repoUrl,
+            author: 'SDA Store',
+            additionalSettings: JSON.stringify({
+                apkFilterRegEx: filterRegex
+            })
+        };
+
+        const uriScheme = `obtainium://app/${JSON.stringify(obtainiumConfig)}`;
+        return `https://apps.obtainium.imranr.dev/redirect?r=${encodeURIComponent(uriScheme)}`;
     }
 
     /**
@@ -673,6 +722,9 @@
         DOM.modalDirectDownloadBtn.setAttribute('download', targetAsset ? targetAsset.name : 'app.apk');
         DOM.modalDirectDownloadBtn.setAttribute('data-app-name', app.name);
         DOM.modalDirectDownloadBtn.removeAttribute('target');
+        if (DOM.modalObtainiumBtn) {
+            DOM.modalObtainiumBtn.href = generateObtainiumUrl(app, targetAsset);
+        }
 
         DOM.patchSearchInput.value = '';
         renderModalPatchList(app.patches || []);

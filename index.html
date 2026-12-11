@@ -165,7 +165,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     
     <!-- Master Design System Stylesheet -->
-    <link rel="stylesheet" href="css/style.css?v=3.3">
+    <link rel="stylesheet" href="css/style.css?v=3.4">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230a0a0a'><circle cx='12' cy='12' r='10'/></svg>">
 </head>
 <body>
@@ -1209,10 +1209,14 @@
                 </ul>
             </div>
 
-            <div class="modal-footer-bar">
-                <a id="modalDirectDownloadBtn" href="#" class="btn btn-primary btn-apk-download" style="width: 100%; justify-content: center;">
+            <div class="modal-footer-bar" style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+                <a id="modalDirectDownloadBtn" href="#" class="btn btn-primary btn-apk-download" style="flex: 1; min-width: 180px; justify-content: center;">
                     <i class="fa-solid fa-download"></i>
                     <span>Download Latest APK</span>
+                </a>
+                <a id="modalObtainiumBtn" href="#" target="_blank" rel="noopener" class="btn btn-secondary" style="justify-content: center;" title="Add to Obtainium for automatic updates">
+                    <i class="fa-solid fa-arrows-rotate"></i>
+                    <span>Obtainium</span>
                 </a>
             </div>
         </div>
@@ -1427,6 +1431,6 @@
     </footer>
 
     <!-- Application Script -->
-    <script src="js/app.js?v=3.3"></script>
+    <script src="js/app.js?v=3.4"></script>
 </body>
 </html>
