@@ -4,14 +4,14 @@
   "apps": {
     "moviebox": "4.0.04.1127.03",
     "youtube": "21.49.127",
-    "youtubemusic": "9.49.51",
+    "youtubemusic": "9.49.53",
     "reddit": "2026.49.0",
     "discord": "352.17",
     "duolingo": "6.108.3",
     "tiktok": "48.1.4",
-    "instagram": "459.0.0.0.60",
+    "instagram": "460.0.0.0.7",
     "twitter": "12.50.0-prod.01"
   },
   "morphe_app_patches": "v2.5.0",
-  "morphe_hx_patches": "v1.101.0"
+  "morphe_hx_patches": "v1.102.0"
 }
