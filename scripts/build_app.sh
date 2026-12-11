@@ -107,6 +107,27 @@ setup_morphe_tools() {
     fi
 }
 
+# Merge split APK bundle (.apkm/.xapk/.apks) into standalone APK via REAndroid/APKEditor
+merge_apk_bundle() {
+    local bundle_file="$1"
+    local out_apk="$2"
+    if [ ! -f "$TOOLS_DIR/apkeditor.jar" ]; then
+        echo "Downloading REAndroid/APKEditor..."
+        if command -v gh >/dev/null 2>&1; then
+            gh release download --repo REAndroid/APKEditor --pattern "*.jar" --output "$TOOLS_DIR/apkeditor.jar" || true
+        fi
+        if [ ! -f "$TOOLS_DIR/apkeditor.jar" ] || [ ! -s "$TOOLS_DIR/apkeditor.jar" ]; then
+            local editor_url
+            editor_url=$(curl -sL https://api.github.com/repos/REAndroid/APKEditor/releases/latest | grep -o 'https://[^"]*APKEditor-[^"]*\.jar' | head -n 1)
+            [ -z "$editor_url" ] && editor_url="https://github.com/REAndroid/APKEditor/releases/download/V1.4.9/APKEditor-1.4.9.jar"
+            curl -sL "$editor_url" -o "$TOOLS_DIR/apkeditor.jar"
+        fi
+    fi
+    echo "Merging split bundle '$bundle_file' into standalone APK '$out_apk'..."
+    java -jar "$TOOLS_DIR/apkeditor.jar" m -i "$bundle_file" -o "$out_apk" -clean-meta -f
+    rm -f "$bundle_file"
+}
+
 # Fetch base APK from trusted source if not already in workspace
 fetch_base_apk() {
     local app="$1"
@@ -189,7 +210,7 @@ except Exception:
             echo "Fallback to Uptodown release for CapCut v${capcut_ver}..."
             python3 scripts/uptodown.py download "https://viamaker.en.uptodown.com/android" "$capcut_ver" "$base_path" "arm64-v8a" || true
             if [ ! -f "$base_path" ] && [ -f "$WORKSPACE/base-${app}.apkm" ]; then
-                mv "$WORKSPACE/base-${app}.apkm" "$base_path"
+                merge_apk_bundle "$WORKSPACE/base-${app}.apkm" "$base_path"
             fi
         fi
         return 0
