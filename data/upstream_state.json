@@ -2,15 +2,15 @@
   "morphe_patches": "v1.56.0",
   "revanced_patches": "v5.14.1",
   "apps": {
-    "moviebox": "4.0.04.1127.03",
+    "moviebox": "4.0.05.1211.03",
     "youtube": "21.49.127",
-    "youtubemusic": "9.49.53",
+    "youtubemusic": "9.50.51",
     "reddit": "2026.49.0",
     "discord": "352.17",
     "duolingo": "6.108.3",
-    "tiktok": "48.1.4",
+    "tiktok": "48.2.3",
     "instagram": "460.0.0.0.7",
-    "twitter": "12.50.0-prod.01"
+    "twitter": "12.51.0-prod.01"
   },
   "morphe_app_patches": "v2.5.0",
   "morphe_hx_patches": "v1.102.0",
