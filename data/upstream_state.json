@@ -2,17 +2,17 @@
   "morphe_patches": "v1.56.0",
   "revanced_patches": "v5.14.1",
   "apps": {
-    "moviebox": "4.0.05.1214.03",
+    "moviebox": "4.0.05.1217.03",
     "youtube": "21.50.522",
     "youtubemusic": "9.50.51",
     "reddit": "2026.50.0",
     "discord": "352.17",
     "duolingo": "6.109.5",
     "tiktok": "48.2.3",
-    "instagram": "460.0.0.0.65",
+    "instagram": "460.0.0.0.70",
     "twitter": "12.52.0-prod.01"
   },
   "morphe_app_patches": "v2.6.0",
-  "morphe_hx_patches": "v1.106.0",
+  "morphe_hx_patches": "v1.107.0",
   "kveld9_extra_patches": "v1.36.4"
 }
