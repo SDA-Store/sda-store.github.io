@@ -180,14 +180,13 @@ def main():
         updated_apps.add('reddit')
         state['revanced_patches'] = latest_revanced
 
-    # 2. Check MovieBox official APK release
+    # 2. Track MovieBox official APK release (rebuilds are driven by hxreborn morphe_hx_patches updates)
     print("\nChecking MovieBox official base APK...")
     mb_latest = get_moviebox_latest_version()
     mb_current = state.get('apps', {}).get('moviebox', '')
     print(f"MovieBox APK: current={mb_current} | upstream={mb_latest}")
     if is_newer_version(mb_latest, mb_current):
-        print(f"==> NEW MOVIEBOX VERSION DETECTED: {mb_latest}")
-        updated_apps.add('moviebox')
+        print(f"==> NEW MOVIEBOX VERSION DETECTED (tracked): {mb_latest}")
         state.setdefault('apps', {})['moviebox'] = mb_latest
 
     # 3. Check Flagship & Popular apps via Uptodown / Patch configs

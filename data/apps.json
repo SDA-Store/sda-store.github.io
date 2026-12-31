@@ -14,13 +14,21 @@
       "releaseUrl": "https://github.com/SDA-Store/sda-store.github.io/releases/tag/v112",
       "publishedAt": "2026-12-21T03:54:35Z",
       "icon": "assets/icons/moviebox.svg",
-      "description": "Patched MovieBox by SDA Store with ad-removal, VIP streaming unlock, download enable, and UI decluttering.",
-      "patchCount": 4,
+      "description": "Patched MovieBox by SDA Store with VIP & 1080p/4K unlock, unlimited downloads (up to 5 parallel in hxreborn Settings), Save to Phone export, ad removal, and UI decluttering.",
+      "patchCount": 12,
       "patches": [
-        "All-In-One (Playback & download enable, ad removal, VIP unlock)",
-        "Hide BuzzBox tabs from bottom navigation",
-        "Hide Midnight 18+ tab from home",
-        "Hide permanent foreground notification"
+        "Unlock premium (Unlimited downloads, 1080p/4K unlock, Videos at once)",
+        "Save downloads to phone (Export to Movies/MovieBox)",
+        "Remove ads",
+        "Disable update prompts",
+        "Sync subtitles by line",
+        "Hide BuzzBox",
+        "Hide Home categories and rows",
+        "Hide Midnight tab",
+        "Hide permanent notification",
+        "Reduce background activity",
+        "Spoof idle data sharing",
+        "Copy debug info"
       ],
       "assets": [
         {

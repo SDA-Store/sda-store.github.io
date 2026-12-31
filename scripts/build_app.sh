@@ -160,20 +160,36 @@ fetch_base_apk() {
     echo "Fetching base APK for '$app'..."
 
     if [ "$app" = "moviebox" ]; then
-        echo "Fetching verified Morphe-compatible MovieBox base APK (v4.0.03.1022.03 - com.community.oneroom)..."
-        MOVIEBOX_URL="https://download.moviebox.gg/Files/moviebox-v-4.0.03.1022.03.apk"
-        curl -sL -f -A "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36" \
-            "$MOVIEBOX_URL" -o "$base_path" || true
+        local mb_ver
+        mb_ver=$(python3 -c '
+import json, urllib.request
+try:
+    req = urllib.request.Request("https://raw.githubusercontent.com/hxreborn/morphe-patches/main/patches-list.json", headers={"User-Agent": "SDA-Store"})
+    with urllib.request.urlopen(req, timeout=15) as r:
+        data = json.load(r)
+    patches = data.get("patches", data) if isinstance(data, dict) else data
+    for p in patches:
+        for pkg in (p.get("compatiblePackages") or []):
+            if pkg.get("packageName") == "com.community.oneroom" and pkg.get("targets"):
+                v = pkg["targets"][0].get("version", "")
+                if v:
+                    print(v)
+                    raise SystemExit(0)
+except Exception:
+    pass
+' 2>/dev/null || true)
+        [ -z "$mb_ver" ] && mb_ver="4.0.03.1020.03"
+
+        echo "Fetching verified Morphe-compatible MovieBox base APK (v${mb_ver} - com.community.oneroom) via Uptodown..."
+        python3 scripts/uptodown.py download "https://com-community-oneroom.en.uptodown.com/android" "$mb_ver" "$base_path" "arm64-v8a" || true
+        if [ ! -f "$base_path" ] && [ -f "$WORKSPACE/base-${app}.apkm" ]; then
+            merge_apk_bundle "$WORKSPACE/base-${app}.apkm" "$base_path"
+        fi
 
         if [ ! -f "$base_path" ] || [ ! -s "$base_path" ] || [ $(wc -c < "$base_path" 2>/dev/null || echo 0) -lt 10000000 ]; then
-            echo "Fallback to Uptodown verified release..."
-            python3 scripts/uptodown.py download "https://com-community-oneroom.en.uptodown.com/android" "4.0.03.1020.03" "$base_path" "arm64-v8a" || true
-        fi
-        
-        if [ ! -f "$base_path" ] || [ ! -s "$base_path" ] || [ $(wc -c < "$base_path" 2>/dev/null || echo 0) -lt 10000000 ]; then
-            echo "Fallback to official redirect endpoint..."
-            curl -sL -f -A "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36" \
-                "https://h5-api.aoneroom.com/pkg/redirect?pkg=com.community.oneroom" -o "$base_path"
+            echo "Fallback to direct archive URL for MovieBox v${mb_ver}..."
+            curl -sL -f -A "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36" \
+                "https://download.moviebox.gg/Files/moviebox-v-${mb_ver}.apk" -o "$base_path" || true
         fi
         return 0
     fi
